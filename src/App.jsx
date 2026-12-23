@@ -254,7 +254,7 @@ export default function App() {
 
       {/* Floating Bottom Navigation for Mobile */}
       {showNavBar && (
-        <nav className="fixed inset-x-0 bottom-0 z-[9999] flex items-center gap-1 border-t border-[var(--app-border)] bg-[var(--app-surface)] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-1 border-t border-[var(--app-border)] bg-[var(--app-surface)] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
         {navItems.map((item) => (
           <NavItemButton
             key={item.id}

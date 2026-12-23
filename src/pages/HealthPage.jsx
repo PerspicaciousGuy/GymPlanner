@@ -86,7 +86,7 @@ export default function HealthPage({ settings, onFullScreenToggle, initialSubVie
   };
 
   return (
-    <PageShell>
+    <PageShell size="narrow">
       <PageHeader
         title="Health"
         meta={(
@@ -103,7 +103,7 @@ export default function HealthPage({ settings, onFullScreenToggle, initialSubVie
       />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <div className="sticky top-2 z-10 -mx-1 flex justify-center overflow-x-auto whitespace-nowrap bg-[var(--app-bg)]/85 px-1 py-2 backdrop-blur-xl scrollbar-hide">
+        <div className="sticky top-2 z-10 -mx-1 flex justify-center overflow-x-auto whitespace-nowrap bg-[var(--app-bg)] px-1 py-2 scrollbar-hide">
           <TabsList className="h-auto gap-1 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] p-1 shadow-[var(--app-shadow-sm)]">
             <TabsTrigger value="nutrition" className="rounded-[var(--app-radius-sm)] px-5 py-2.5 text-xs font-medium transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Nutrition</TabsTrigger>
             <TabsTrigger value="vitals" className="rounded-[var(--app-radius-sm)] px-5 py-2.5 text-xs font-medium transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Vitals</TabsTrigger>

@@ -135,7 +135,7 @@ export default function AnalyticsPage({ onDateSelect }) {
   }, { scope: dashboardRef });
 
   return (
-    <PageShell className="analytics-page">
+    <PageShell size="default" className="analytics-page">
       <PageHeader
         title="Insights"
         meta={(

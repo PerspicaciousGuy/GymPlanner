@@ -187,7 +187,7 @@ export default function WorkoutSchedulerPage({ syncKey = 'local', targetDate = n
   }, [syncState, selectedWeek, today, yesterday, tomorrow, plannerRefreshNonce, targetDate]);
 
   return (
-    <PageShell>
+    <PageShell size="narrow">
       <PageHeader
         title="Training Hub"
         meta={(

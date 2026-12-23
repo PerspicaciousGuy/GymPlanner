@@ -137,7 +137,7 @@ export default function LandingShowcase() {
                 onClick={() => setActiveIndex(index)}
                 className={`flex items-center justify-between rounded-[var(--app-radius-md)] border px-3 py-2.5 text-left text-xs font-medium   transition-colors ${
                   index === activeIndex
-                    ? 'border-foreground bg-primary text-primary-foreground'
+                    ? 'border-[var(--app-accent)] bg-[var(--app-accent-soft)] text-[var(--app-accent)]'
                     : 'border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground'
                 }`}
               >

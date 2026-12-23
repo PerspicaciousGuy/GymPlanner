@@ -54,17 +54,17 @@ export default function TemplateDialog({ open, onOpenChange, mode = 'load', curr
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[92vw] max-w-md overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] p-0 shadow-[var(--app-shadow-md)]">
-        <DialogHeader className="relative overflow-hidden border-b border-[var(--app-border)] bg-primary p-8 pb-10 text-primary-foreground">
+        <DialogHeader className="relative overflow-hidden border-b border-[var(--app-border)] bg-[var(--app-surface)] p-5 text-foreground">
           <div>
             <div className="flex items-center gap-4 mb-3">
-              <div className="rounded-[var(--app-radius-md)] border border-background/10 bg-primary-foreground/15 p-2.5">
-                <Sparkles size={22} className="text-primary-foreground" />
+              <div className="rounded-[var(--app-radius-md)] bg-[var(--app-accent-soft)] p-2.5 text-[var(--app-accent)]">
+                <Sparkles size={22} />
               </div>
-              <DialogTitle className="text-3xl font-semibold leading-none">
+              <DialogTitle className="text-xl font-semibold leading-none">
                 {mode === 'save' ? 'Save Routine' : 'Load Routine'}
               </DialogTitle>
             </div>
-            <DialogDescription className="max-w-[90%] text-sm font-medium leading-relaxed text-primary-foreground/75">
+            <DialogDescription className="max-w-[90%] text-sm font-medium leading-relaxed text-muted-foreground">
               {mode === 'save' 
                 ? 'Capture your current session setup into a reusable elite protocol.' 
                 : 'Choose a master routine to instantly pre-fill your training session.'}

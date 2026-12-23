@@ -34,9 +34,9 @@ const featureCards = [
 const workflowSteps = ['Create routine', 'Schedule week', 'Log workout', 'Review progress'];
 
 const heroMetrics = [
-  { value: '4', label: 'planning modes' },
-  { value: '9', label: 'tracked views' },
-  { value: '30d', label: 'review window' },
+  { value: '4', label: 'Planning modes' },
+  { value: '9', label: 'Tracked views' },
+  { value: '30d', label: 'Review window' },
 ];
 
 export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
