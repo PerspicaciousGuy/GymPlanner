@@ -59,7 +59,7 @@ export default function ExerciseRowCardLayout({
                   <select
                     value={muscle}
                     onChange={(event) => handleMuscleChange(event.target.value)}
-                    className={selectCls + " !h-8 !text-[10px]"}
+                    className={selectCls + " !h-8 !text-xs"}
                   >
                     <option value="">- Muscle -</option>
                     {muscleGroupKeys.map((muscleGroup) => (
@@ -69,7 +69,7 @@ export default function ExerciseRowCardLayout({
                   <select
                     value={subMuscle}
                     onChange={(event) => handleSubMuscleChange(event.target.value)}
-                    className={selectCls + " !h-8 !text-[10px]"}
+                    className={selectCls + " !h-8 !text-xs"}
                     disabled={!muscle}
                   >
                     <option value="">- Sub -</option>
@@ -98,9 +98,9 @@ export default function ExerciseRowCardLayout({
                   </div>
                 ) : confirmingDelete ? (
                   <div className="flex items-center justify-between rounded-[var(--app-radius-md)] border border-destructive/20 bg-destructive/10 p-2 animate-in slide-in-from-top-1 duration-200">
-                    <span className="text-xs font-semibold uppercase text-destructive">Delete "{exercise}"?</span>
+                    <span className="text-xs font-medium text-destructive">Delete "{exercise}"?</span>
                     <div className="flex gap-2">
-                      <button onClick={handleConfirmDelete} className="rounded-[var(--app-radius-sm)] bg-destructive p-1.5 text-background shadow-[var(--app-shadow-sm)]"><Check size={14} strokeWidth={3} /></button>
+                      <button onClick={handleConfirmDelete} className="rounded-[var(--app-radius-sm)] bg-destructive p-1.5 text-primary-foreground shadow-[var(--app-shadow-sm)]"><Check size={14} strokeWidth={3} /></button>
                       <button onClick={handleCancelDelete} className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] p-1.5 text-muted-foreground shadow-[var(--app-shadow-sm)]"><X size={14} strokeWidth={3} /></button>
                     </div>
                   </div>
@@ -137,7 +137,7 @@ export default function ExerciseRowCardLayout({
 
             <div className="space-y-5">
               <div className="space-y-2">
-                <label className="px-1 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Sets x Reps</label>
+                <label className="px-1 text-xs font-medium text-muted-foreground">Sets x Reps</label>
                 <div className="flex items-center gap-3">
                   <input
                     type="text"
@@ -158,7 +158,7 @@ export default function ExerciseRowCardLayout({
               </div>
 
               <div className="space-y-2">
-                <label className="px-1 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Weight (kg)</label>
+                <label className="px-1 text-xs font-medium text-muted-foreground">Weight (kg)</label>
                 <Stepper
                   value={weight}
                   onChange={(value) => setRow({ weight: value })}
@@ -169,7 +169,7 @@ export default function ExerciseRowCardLayout({
               </div>
 
               <div className="space-y-2">
-                <label className="px-1 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Drop Set (Reps x Weight)</label>
+                <label className="px-1 text-xs font-medium text-muted-foreground">Drop Set (Reps x Weight)</label>
                 <div className="flex items-center gap-3">
                   <input
                     type="text"
@@ -196,14 +196,14 @@ export default function ExerciseRowCardLayout({
             {showHistoryRow && (
               <div className="mt-2 space-y-3 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3.5 animate-in fade-in slide-in-from-bottom-2 duration-400">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-[10px] font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <History size={12} className="shrink-0" />
                     <span className="truncate">
                       {formatDateCompact(previousEntry.date)}: {previousSummary}
                     </span>
                   </div>
                   {occurrenceCount > 0 && (
-                    <div className="shrink-0 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground">
+                    <div className="shrink-0 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                       Done {occurrenceCount}x before
                     </div>
                   )}
@@ -212,7 +212,7 @@ export default function ExerciseRowCardLayout({
                   <Button
                     onClick={() => applyPreviousValues(previousEntry)}
                     variant="outline"
-                    className="h-10 w-full rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-[9px] font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
+                    className="h-11 w-full rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
                   >
                     Apply Last Values
                   </Button>
@@ -224,18 +224,18 @@ export default function ExerciseRowCardLayout({
         <ContextMenuContent className="w-56 rounded-[var(--app-radius-md)] border-[var(--app-border)] shadow-[var(--app-shadow-md)]">
           <ContextMenuItem
             onClick={() => onChange({ ...row, sets: '', reps: '', weight: '', dropSets: '', dropWeight: '' })}
-            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-semibold text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
+            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-medium text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
           >
             <Eraser size={14} /> Clear All Values
           </ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuItem
             onClick={() => onChange({ ...row, id: crypto.randomUUID() })}
-            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-semibold text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
+            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-medium text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
           >
             <Copy size={14} /> Duplicate Row
           </ContextMenuItem>
-          <ContextMenuItem className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-semibold text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground">
+          <ContextMenuItem className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-medium text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground">
             <MoveRight size={14} /> Move to {sessionKey === 'am' ? 'PM' : 'AM'} Session
           </ContextMenuItem>
         </ContextMenuContent>

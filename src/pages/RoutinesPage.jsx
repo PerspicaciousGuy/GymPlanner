@@ -69,14 +69,14 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
             <Button
               onClick={onOpenTrainingPlan}
               variant="outline"
-              className="h-10 rounded-[var(--app-radius-md)] border-[var(--app-border)] px-3 text-xs font-semibold uppercase tracking-normal text-foreground shadow-none hover:bg-[var(--app-surface-muted)]"
+              className="h-11 rounded-[var(--app-radius-md)] border-[var(--app-border)] px-3 text-xs font-medium text-foreground shadow-none hover:bg-[var(--app-surface-muted)]"
             >
               <Repeat size={12} strokeWidth={3} />
               <span className="truncate">Training Plan</span>
             </Button>
             <Button
               onClick={handleCreateNew}
-              className="h-10 rounded-[var(--app-radius-md)] px-3 text-xs font-semibold uppercase tracking-normal shadow-none"
+              className="h-11 rounded-[var(--app-radius-md)] px-3 text-xs font-medium shadow-none"
             >
               <Plus size={12} strokeWidth={3} />
               <span className="truncate">New Routine</span>
@@ -90,11 +90,11 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
                 placeholder="Search routines..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8 rounded-[var(--app-radius-sm)] border-transparent bg-[var(--app-surface-muted)] pl-9 text-xs font-semibold shadow-none focus-visible:border-[var(--app-border-strong)] focus-visible:bg-[var(--app-surface)] focus-visible:ring-0"
+                className="h-8 rounded-[var(--app-radius-sm)] border-transparent bg-[var(--app-surface-muted)] pl-9 text-xs font-medium shadow-none focus-visible:border-[var(--app-border-strong)] focus-visible:bg-[var(--app-surface)] focus-visible:ring-0"
               />
             </div>
             <div className="hidden xs:flex h-6 w-px bg-[var(--app-border)] mx-1" />
-            <div className="hidden xs:block rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground whitespace-nowrap">
+            <div className="hidden xs:block rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-1.5 text-xs font-medium text-muted-foreground whitespace-nowrap">
               <span className="text-primary">{templateRows.length}</span>
             </div>
           </div>
@@ -104,7 +104,7 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
 
       {templatesSaved && (
         <div className="fixed top-8 right-8 z-[100] animate-in slide-in-from-right-10 fade-in duration-300">
-          <Badge className="flex items-center gap-2 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-foreground px-4 py-2 text-xs font-semibold text-background shadow-[var(--app-shadow-md)]">
+          <Badge className="flex items-center gap-2 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-[var(--app-shadow-md)]">
              <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
              Synchronized
           </Badge>
@@ -119,7 +119,7 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
             </div>
           </div>
           <div className="max-w-md mx-auto px-6 space-y-2">
-            <h3 className="text-xl font-semibold text-foreground tracking-normal">Library empty</h3>
+            <h3 className="text-xl font-semibold text-foreground">Library empty</h3>
             <p className="text-sm text-muted-foreground font-medium leading-6">
               No routines found. Save active sessions as routines to build your library.
             </p>
@@ -143,7 +143,7 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
                     e.stopPropagation();
                     onEdit(t.id);
                   }}
-                  className="h-8 w-8 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground shadow-none transition-all hover:bg-[var(--app-surface-muted)] hover:text-foreground md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0"
+                  className="h-11 w-11 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground shadow-none transition-all hover:bg-[var(--app-surface-muted)] hover:text-foreground md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0"
                 >
                   <Pencil size={14} />
                 </Button>
@@ -154,23 +154,23 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
                     e.stopPropagation();
                     removeTemplate(t.id);
                   }}
-                  className="h-8 w-8 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground shadow-none transition-all hover:bg-destructive/10 hover:text-destructive md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0 delay-75"
+                  className="h-11 w-11 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground shadow-none transition-all hover:bg-destructive/10 hover:text-destructive md:opacity-0 md:group-hover:opacity-100 md:translate-y-1 md:group-hover:translate-y-0 delay-75"
                 >
                   <Trash2 size={14} />
                 </Button>
               </div>
               
               <div className="flex items-start gap-4 mb-5 relative z-10">
-                <div className="bg-foreground text-background h-10 w-10 md:h-11 md:w-11 flex items-center justify-center rounded-[var(--app-radius-md)] shadow-[var(--app-shadow-sm)] shrink-0 transition-transform group-hover:scale-105">
+                <div className="bg-primary text-primary-foreground h-10 w-10 md:h-11 md:w-11 flex items-center justify-center rounded-[var(--app-radius-md)] shadow-[var(--app-shadow-sm)] shrink-0 transition-transform group-hover:scale-105">
                   <Dumbbell className="w-5 h-5 md:w-6 md:h-6" />
                 </div>
                 <div className="flex-1 pr-16 md:pr-10 pt-0.5">
-                  <h3 className="text-base md:text-lg font-semibold text-foreground tracking-normal leading-tight break-words">{t.name}</h3>
+                  <h3 className="text-base md:text-lg font-semibold text-foreground leading-tight break-words">{t.name}</h3>
                   <div className="flex flex-wrap items-center gap-1 mt-2">
                     {muscles.length > 0 ? muscles.map(m => (
-                      <span key={m} className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">{m}</span>
+                      <span key={m} className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground">{m}</span>
                     )) : (
-                      <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-normal flex items-center gap-2">
+                      <span className="text-xs text-muted-foreground font-semibold flex items-center gap-2">
                          Saved {t.createdAt ? new Date(t.createdAt).toLocaleDateString() : 'recently'}
                       </span>
                     )}
@@ -180,11 +180,11 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
 
               <div className="mt-auto space-y-5 relative z-10">
                 <div className="flex items-center justify-between px-2">
-                  <span className="flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
-                    <div className="w-2 h-2 rounded-full bg-foreground" />
+                  <span className="flex items-center gap-2.5 text-xs font-medium text-muted-foreground">
+                    <div className="w-2 h-2 rounded-full bg-primary" />
                     Overview
                   </span>
-                  <Badge variant="secondary" className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-1 text-[10px] font-semibold uppercase tracking-normal text-foreground shadow-none">
+                  <Badge variant="secondary" className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-1 text-xs font-medium text-foreground shadow-none">
                     {(t.groups?.length || 0) + (t.standaloneExercises?.length || 0)} SECTIONS
                   </Badge>
                 </div>
@@ -200,10 +200,10 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
                         {combined.slice(0, 3).map((item, iIdx) => (
                           <div key={iIdx} className="flex items-center gap-4 group/ex text-ellipsis overflow-hidden">
                             <div className="w-2 h-2 rounded-full bg-[var(--app-border-strong)] shrink-0" />
-                            <span className="truncate text-xs font-semibold tracking-normal text-muted-foreground group-hover/ex:text-foreground">
+                            <span className="truncate text-xs font-medium text-muted-foreground group-hover/ex:text-foreground">
                               {item.name}
                               {item.more > 0 && (
-                                <span className="ml-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-accent-soft)] px-2 py-0.5 text-[9px] font-semibold text-foreground">
+                                <span className="ml-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-accent-soft)] px-2 py-0.5 text-xs font-medium text-foreground">
                                   +{item.more}
                                 </span>
                               )}
@@ -212,7 +212,7 @@ export default function RoutinesPage({ onEdit, onOpenTrainingPlan, syncKey }) {
                         ))}
                         {combined.length > 3 && (
                           <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-center">
-                            <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+                            <p className="text-xs font-medium text-muted-foreground">
                               + {combined.length - 3} OTHERS
                             </p>
                           </div>

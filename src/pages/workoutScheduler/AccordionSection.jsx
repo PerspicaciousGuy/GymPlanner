@@ -78,10 +78,10 @@ export function AccordionSection({ section, defaultOpen, syncToken, onWorkoutCha
       >
         <div className="flex min-w-0 flex-1 items-center gap-3 md:gap-4">
           <div className={cn(dayBadgeBaseClass, dayBadgeStateClasses[dayBadgeState])}>
-            <span className="text-[9px] font-semibold uppercase leading-none tracking-normal text-[var(--app-text-soft)]">
+            <span className="text-xs font-medium leading-none text-[var(--app-text-soft)]">
               {dayAbbreviation}
             </span>
-            <span className="mt-0.5 text-xl font-semibold leading-none tracking-normal text-foreground md:text-2xl">
+            <span className="mt-0.5 text-xl font-semibold leading-none text-foreground md:text-2xl">
               {dayNumber}
             </span>
           </div>
@@ -89,10 +89,10 @@ export function AccordionSection({ section, defaultOpen, syncToken, onWorkoutCha
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
               <div className="min-w-0">
-                <span className="block truncate text-sm font-semibold tracking-normal text-foreground md:text-base">
+                <span className="block truncate text-sm font-semibold text-foreground md:text-base">
                   {section.dayName}
                 </span>
-                <span className="mt-0.5 block text-[10px] font-medium text-muted-foreground md:text-xs">{formatDateDisplay(section.date)}</span>
+                <span className="mt-0.5 block text-xs font-medium text-muted-foreground md:text-xs">{formatDateDisplay(section.date)}</span>
               </div>
 
               <div className="flex origin-left scale-95 flex-wrap items-center gap-2 md:scale-100">
@@ -115,7 +115,7 @@ export function AccordionSection({ section, defaultOpen, syncToken, onWorkoutCha
             </div>
 
             {section.muscleGroup && (
-              <span className="hidden max-w-[220px] truncate text-[10px] font-semibold text-muted-foreground md:text-[11px] sm:block">
+              <span className="hidden max-w-[220px] truncate text-xs font-medium text-muted-foreground md:text-xs sm:block">
                 {section.muscleGroup}
               </span>
             )}
@@ -140,7 +140,7 @@ export function AccordionSection({ section, defaultOpen, syncToken, onWorkoutCha
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
             className="bg-transparent overflow-hidden"
           >
-            <div className="px-3 md:px-4 py-4">
+            <div className="px-3 py-3 md:px-4 md:py-4">
               <WorkoutSection
                 date={section.date}
                 dayName={section.dayName}

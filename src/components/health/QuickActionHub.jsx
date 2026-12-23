@@ -35,7 +35,7 @@ export default function QuickActionHub({ onNavigateToHealth }) {
             setWaterAmount(getWaterForDate(getToday()));
             setIsOpen(true);
           }}
-          className="group flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background shadow-[var(--app-shadow-md)] transition-transform hover:scale-105 active:scale-95 md:h-16 md:w-16"
+          className="group flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--app-shadow-md)] transition-transform hover:scale-105 active:scale-95 md:h-16 md:w-16"
         >
           <Plus size={28} className="group-hover:rotate-90 transition-transform duration-300" />
         </button>
@@ -64,12 +64,12 @@ export default function QuickActionHub({ onNavigateToHealth }) {
             >
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h2 className="text-2xl font-semibold tracking-normal text-foreground">Quick Log</h2>
+                  <h2 className="text-2xl font-semibold text-foreground">Quick Log</h2>
                   <p className="text-sm font-medium text-muted-foreground">What are we tracking today?</p>
                 </div>
                 <button 
                   onClick={() => setIsOpen(false)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--app-surface-muted)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-raised)] hover:text-foreground"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--app-surface-muted)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-raised)] hover:text-foreground"
                 >
                   <X size={20} />
                 </button>
@@ -82,14 +82,14 @@ export default function QuickActionHub({ onNavigateToHealth }) {
                     onNavigateToHealth('log-food');
                     setIsOpen(false);
                   }}
-                  className="group flex w-full items-center gap-4 rounded-[var(--app-radius-md)] bg-foreground p-5 text-background shadow-[var(--app-shadow-sm)] transition-colors hover:bg-foreground/90"
+                  className="group flex w-full items-center gap-4 rounded-[var(--app-radius-md)] bg-primary p-5 text-primary-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-primary/90"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--app-radius-md)] bg-background/15">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--app-radius-md)] bg-primary-foreground/15">
                     <Utensils size={24} />
                   </div>
                   <div className="text-left">
-                    <p className="text-lg font-semibold leading-none tracking-normal">Log a Meal</p>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-normal text-background/70">Macro Tracking</p>
+                    <p className="text-lg font-semibold leading-none">Log a Meal</p>
+                    <p className="mt-1 text-xs font-medium text-primary-foreground/70">Macro Tracking</p>
                   </div>
                 </button>
 
@@ -101,8 +101,8 @@ export default function QuickActionHub({ onNavigateToHealth }) {
                         <Scale size={24} />
                       </div>
                       <div className="text-left">
-                        <p className="text-lg font-semibold leading-none tracking-normal text-foreground">Body Weight</p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+                        <p className="text-lg font-semibold leading-none text-foreground">Body Weight</p>
+                        <p className="mt-1 text-xs font-medium text-muted-foreground">
                           {isWeightLogged ? 'Already Logged Today' : 'Enter kilos'}
                         </p>
                       </div>
@@ -124,7 +124,7 @@ export default function QuickActionHub({ onNavigateToHealth }) {
                     <button 
                       type="submit"
                       disabled={!weightInput}
-                      className="flex h-14 w-14 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background transition-colors disabled:opacity-50"
+                      className="flex h-14 w-14 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground transition-colors disabled:opacity-50"
                     >
                       {isWeightLogged ? <PencilLine size={24} /> : <Plus size={24} strokeWidth={3} />}
                     </button>
@@ -138,21 +138,21 @@ export default function QuickActionHub({ onNavigateToHealth }) {
                       <Droplet size={24} />
                     </div>
                     <div className="text-left">
-                      <p className="text-lg font-semibold leading-none tracking-normal text-foreground">Hydration</p>
-                      <p className="mt-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{waterAmount} ml</p>
+                      <p className="text-lg font-semibold leading-none text-foreground">Hydration</p>
+                      <p className="mt-1 text-xs font-medium text-muted-foreground">{waterAmount} ml</p>
                     </div>
                   </div>
                   
                   <div className="flex items-center gap-2 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] p-1.5">
                     <button 
                       onClick={() => adjustWater(-250)}
-                      className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-sm)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+                      className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-sm)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
                     >
                       <Minus size={20} strokeWidth={3} />
                     </button>
                     <button 
                       onClick={() => adjustWater(250)}
-                      className="flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground text-background shadow-[var(--app-shadow-sm)] transition-transform hover:bg-foreground/90 active:scale-95"
+                      className="flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)] transition-transform hover:bg-primary/90 active:scale-95"
                     >
                       <Plus size={24} strokeWidth={3} />
                     </button>

@@ -39,8 +39,9 @@ export default function WorkoutSessionEditor({
 }) {
   return (
     <div className="relative flex flex-col gap-2">
-      <div className="flex items-center gap-4 group/session">
-        <div className="flex-1 relative flex items-center">
+      <div className="flex items-center gap-2 group/session">
+        <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="relative flex flex-1 items-center">
           <div className="pointer-events-none absolute left-4 top-4 z-20 text-muted-foreground transition-colors group-focus-within/session:text-foreground">
             <Tag size={14} strokeWidth={2.5} />
           </div>
@@ -59,16 +60,17 @@ export default function WorkoutSessionEditor({
                 event.currentTarget.blur();
               }
             }}
-            placeholder="Designate Training Protocol..."
-            className="h-auto min-h-[3rem] w-full resize-none overflow-hidden rounded-[var(--app-radius-lg)] border-[var(--app-border)] bg-[var(--app-surface-muted)] py-3 pl-11 pr-36 text-[13px] font-semibold italic text-foreground shadow-[var(--app-shadow-sm)] transition-colors placeholder:text-muted-foreground focus-visible:border-[var(--app-border-strong)] focus-visible:bg-[var(--app-surface)] focus-visible:ring-0"
+            placeholder="Name this session..."
+            className="h-auto min-h-[3rem] w-full resize-none overflow-hidden rounded-[var(--app-radius-lg)] border-[var(--app-border)] bg-[var(--app-surface-muted)] py-3 pl-11 pr-4 text-base font-semibold text-foreground shadow-[var(--app-shadow-sm)] transition-colors placeholder:text-muted-foreground focus-visible:border-[var(--app-border-strong)] focus-visible:bg-[var(--app-surface)] focus-visible:ring-0"
           />
-          <div className="absolute right-2 top-2 z-20 flex items-center gap-1">
+          </div>
+          <div className="flex items-center justify-end gap-2">
             <Button
               variant="ghost"
               size="icon"
               className={cn(
-                "h-8 w-8 rounded-[var(--app-radius-md)] border text-muted-foreground outline-none transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
-                showNotes ? "border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] text-foreground shadow-[var(--app-shadow-sm)]" : "border-[var(--app-border)] bg-[var(--app-surface)]/80"
+                "h-11 w-11 rounded-[var(--app-radius-md)] border text-muted-foreground outline-none transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
+                showNotes ? "border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] text-foreground shadow-[var(--app-shadow-sm)]" : "border-[var(--app-border)] bg-[var(--app-surface)]"
               )}
               onClick={() => setShowNotes(!showNotes)}
               title="Toggle Session Notes"
@@ -79,7 +81,7 @@ export default function WorkoutSessionEditor({
               variant="ghost"
               size="icon"
               className={cn(
-                "h-8 w-8 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)]/80 text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
+                "h-11 w-11 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
                 (sessionDone || sessionSkipped) && "hidden"
               )}
               onClick={() => setShowShiftPicker(true)}
@@ -91,7 +93,7 @@ export default function WorkoutSessionEditor({
               variant="ghost"
               size="icon"
               className={cn(
-                "h-8 w-8 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)]/80 text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
+                "h-11 w-11 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
                 (sessionDone || sessionSkipped) && "hidden"
               )}
               onClick={() => {
@@ -106,7 +108,7 @@ export default function WorkoutSessionEditor({
               variant="ghost"
               size="icon"
               className={cn(
-                "h-8 w-8 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)]/80 text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
+                "h-11 w-11 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground",
                 (sessionDone || sessionSkipped) && "hidden"
               )}
               onClick={() => {
@@ -120,7 +122,7 @@ export default function WorkoutSessionEditor({
           </div>
         </div>
         {titleSaveFlash && (
-          <Badge variant="outline" className="h-6 shrink-0 animate-in border-[var(--app-border)] bg-[var(--app-surface-muted)] text-[9px] font-semibold uppercase tracking-normal text-foreground fade-in zoom-in-95 duration-300">
+          <Badge variant="outline" className="h-6 shrink-0 animate-in border-[var(--app-border)] bg-[var(--app-surface-muted)] text-xs font-medium text-foreground fade-in zoom-in-95 duration-300">
             Synchronized
           </Badge>
         )}
@@ -129,8 +131,8 @@ export default function WorkoutSessionEditor({
       {sessionSubtitle && (
         <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="px-6 py-1 -mt-1">
           <div className="flex items-center gap-2">
-            <div className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-foreground" />
-            <span className="text-[10px] font-semibold italic text-muted-foreground md:text-xs">
+            <div className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-primary" />
+            <span className="text-sm text-muted-foreground">
               {sessionSubtitle}
             </span>
           </div>

@@ -5,12 +5,12 @@ export function PageHeader({ title, eyebrow, description, actions, meta, classNa
     <header className={cn("flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
       <div className="min-w-0 space-y-2">
         {eyebrow && (
-          <p className="text-[11px] font-bold uppercase tracking-normal text-[var(--app-text-soft)]">
+          <p className="text-sm font-medium text-[var(--app-text-soft)]">
             {eyebrow}
           </p>
         )}
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-normal text-foreground md:text-3xl">
+          <h1 className="text-[28px] font-bold leading-tight text-foreground md:text-3xl">
             {title}
           </h1>
           {description && (

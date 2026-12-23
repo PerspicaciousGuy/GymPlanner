@@ -43,14 +43,14 @@ export default function QuickHealthWidgets() {
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-accent-soft)] text-foreground">
               <Scale size={16} strokeWidth={2.5} />
             </div>
-            <p className="text-[9px] font-semibold uppercase leading-none tracking-normal text-muted-foreground">Weight</p>
+            <p className="text-xs font-medium leading-none text-muted-foreground">Weight</p>
           </div>
           
           <div className="flex items-end justify-between gap-2">
             <div>
-              <h3 className="text-lg font-semibold leading-none tracking-normal text-foreground md:text-xl">
+              <h3 className="text-lg font-semibold leading-none text-foreground md:text-xl">
                 {todayWeight ? `${todayWeight}` : '0'}
-                <span className="ml-0.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">kg</span>
+                <span className="ml-0.5 text-xs font-medium text-muted-foreground">kg</span>
               </h3>
             </div>
 
@@ -65,7 +65,7 @@ export default function QuickHealthWidgets() {
                     setShowWeightInput(true);
                     setWeightInputValue(todayWeight?.toString() || '');
                   }}
-                  className="flex h-8 w-8 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background shadow-[var(--app-shadow-sm)] transition-transform hover:bg-foreground/90 active:scale-95 md:h-10 md:w-10"
+                  className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)] transition-transform hover:bg-primary/90 active:scale-95 md:h-11 md:w-11"
                 >
                   {todayWeight ? (
                     <PencilLine size={16} strokeWidth={2.5} />
@@ -88,9 +88,9 @@ export default function QuickHealthWidgets() {
                     autoFocus
                     value={weightInputValue}
                     onChange={(e) => setWeightInputValue(e.target.value)}
-                    className="w-10 bg-transparent text-center text-xs font-semibold text-foreground focus:outline-none"
+                    className="w-10 bg-transparent text-center text-xs font-medium text-foreground focus:outline-none"
                   />
-                  <button type="submit" className="flex h-6 w-6 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground text-background">
+                  <button type="submit" className="flex h-6 w-6 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary text-primary-foreground">
                     <Plus size={14} strokeWidth={3} />
                   </button>
                 </motion.form>
@@ -107,14 +107,14 @@ export default function QuickHealthWidgets() {
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-accent-soft)] text-foreground">
               <GlassWater size={16} strokeWidth={2.5} />
             </div>
-            <p className="text-[9px] font-semibold uppercase leading-none tracking-normal text-muted-foreground">Water</p>
+            <p className="text-xs font-medium leading-none text-muted-foreground">Water</p>
           </div>
 
           <div className="flex items-end justify-between gap-2">
             <div>
-              <h3 className="text-lg font-semibold leading-none tracking-normal text-foreground md:text-xl">
+              <h3 className="text-lg font-semibold leading-none text-foreground md:text-xl">
                 {todayWater}
-                <span className="ml-0.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">ml</span>
+                <span className="ml-0.5 text-xs font-medium text-muted-foreground">ml</span>
               </h3>
             </div>
 
@@ -127,7 +127,7 @@ export default function QuickHealthWidgets() {
               </button>
               <button
                 onClick={() => adjustWater(250)}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground text-background shadow-[var(--app-shadow-sm)] transition-transform hover:bg-foreground/90 active:scale-95"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)] transition-transform hover:bg-primary/90 active:scale-95"
               >
                 <Plus size={14} strokeWidth={3} />
               </button>

@@ -69,12 +69,12 @@ function NavItemButton({ item, active, onClick, mobile = false }) {
           ? "h-14 flex-1 flex-col gap-1 px-1"
           : "h-14 w-16 flex-col gap-1 px-0",
         active
-          ? "bg-[var(--app-accent-soft)] text-foreground"
+          ? "bg-[var(--app-accent-soft)] text-[var(--app-accent)]"
           : "text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground"
       )}
     >
       <item.icon size={mobile ? 18 : 20} strokeWidth={active ? 2.5 : 2} />
-      <span className="text-[9px] font-bold uppercase tracking-normal">{item.name}</span>
+      <span className="text-xs font-bold">{item.name}</span>
     </Button>
   );
 }
@@ -152,10 +152,10 @@ export default function App() {
       {showNavBar && (
         <aside className="sticky top-0 z-50 hidden h-screen w-24 flex-col items-center gap-8 border-r border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-6 md:flex">
           <div className="flex flex-col items-center gap-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background shadow-[var(--app-shadow-sm)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]">
               <span className="text-xl font-bold">G</span>
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-normal text-muted-foreground">Planner</span>
+            <span className="text-xs font-bold text-muted-foreground">Planner</span>
           </div>
 
           <nav className="flex flex-1 flex-col gap-2">
@@ -254,11 +254,7 @@ export default function App() {
 
       {/* Floating Bottom Navigation for Mobile */}
       {showNavBar && (
-        <nav className="fixed bottom-4 left-4 right-4 z-[9999] flex h-[72px] items-center gap-1 rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] p-2 shadow-[var(--app-shadow-md)] transition-all duration-300 md:hidden"
-          style={{
-            backdropFilter: 'blur(18px) saturate(160%)',
-            WebkitBackdropFilter: 'blur(18px) saturate(160%)'
-          }}>
+        <nav className="fixed inset-x-0 bottom-0 z-[9999] flex items-center gap-1 border-t border-[var(--app-border)] bg-[var(--app-surface)] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
         {navItems.map((item) => (
           <NavItemButton
             key={item.id}

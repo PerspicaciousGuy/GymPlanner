@@ -17,8 +17,8 @@ export function DataConsoleHeader({
   return (
     <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center md:mb-6">
       <div className="flex-1">
-        <h1 className="text-lg font-semibold tracking-normal text-foreground md:text-xl">Data Console</h1>
-        <p className="text-[10px] font-medium text-muted-foreground md:text-xs">Configure workouts, sessions, and database.</p>
+        <h1 className="text-lg font-semibold text-foreground md:text-xl">Data Console</h1>
+        <p className="text-xs font-medium text-muted-foreground md:text-xs">Configure workouts, sessions, and database.</p>
       </div>
 
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0 md:gap-2">

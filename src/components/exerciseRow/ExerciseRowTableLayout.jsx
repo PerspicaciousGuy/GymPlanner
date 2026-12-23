@@ -107,7 +107,7 @@ export default function ExerciseRowTableLayout({
                 </div>
               ) : confirmingDelete ? (
                 <div className="flex items-center justify-between rounded-[var(--app-radius-sm)] border border-destructive/20 bg-destructive/10 px-2 py-0.5 animate-in fade-in duration-200">
-                  <span className="max-w-[100px] truncate text-[10px] font-semibold uppercase text-destructive">Delete "{exercise}"?</span>
+                  <span className="max-w-[100px] truncate text-xs font-medium text-destructive">Delete "{exercise}"?</span>
                   <div className="flex gap-1 shrink-0">
                     <button onClick={handleConfirmDelete} className="rounded p-0.5 text-destructive hover:bg-destructive/10"><Check size={10} strokeWidth={3} /></button>
                     <button onClick={handleCancelDelete} className="rounded p-0.5 text-muted-foreground hover:bg-[var(--app-surface)]"><X size={10} strokeWidth={3} /></button>
@@ -139,7 +139,7 @@ export default function ExerciseRowTableLayout({
                           <Trash2 size={12} />
                         </button>
                       </TooltipTrigger>
-                      <TooltipContent side="top" className="border-none bg-foreground px-2 py-1 text-[9px] font-semibold text-background">
+                      <TooltipContent side="top" className="border-none bg-primary px-2 py-1 text-xs font-medium text-primary-foreground">
                         Remove from Database
                       </TooltipContent>
                     </Tooltip>
@@ -208,7 +208,7 @@ export default function ExerciseRowTableLayout({
                     <Trash2 size={13} />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="top" className="border-none bg-foreground px-2 py-1 text-[9px] font-semibold text-background">
+                <TooltipContent side="top" className="border-none bg-primary px-2 py-1 text-xs font-medium text-primary-foreground">
                   Delete Row
                 </TooltipContent>
               </Tooltip>
@@ -218,7 +218,7 @@ export default function ExerciseRowTableLayout({
 
         {showHistoryRow && (
           <tr className="bg-[var(--app-surface-muted)]">
-            <td colSpan={9} className="px-3 py-1 text-[10px] italic text-muted-foreground">
+            <td colSpan={9} className="px-3 py-1 text-xs italic text-muted-foreground">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <div className="flex items-center gap-1">
                   <History size={10} />
@@ -229,14 +229,14 @@ export default function ExerciseRowTableLayout({
                   </span>
                 </div>
                 {occurrenceCount > 0 && (
-                  <div className="flex items-center gap-1 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground shadow-[var(--app-shadow-sm)]">
+                  <div className="flex items-center gap-1 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground shadow-[var(--app-shadow-sm)]">
                     Done {occurrenceCount}x before
                   </div>
                 )}
                 {appliedHistoryDate !== previousEntry.date && (
                   <button
                     onClick={() => applyPreviousValues(previousEntry)}
-                    className="font-semibold uppercase tracking-normal text-foreground underline-offset-2 hover:underline"
+                    className="font-semibold text-foreground underline-offset-2 hover:underline"
                     type="button"
                   >
                     APPLY LAST VALUES
@@ -249,18 +249,18 @@ export default function ExerciseRowTableLayout({
         <ContextMenuContent className="w-56 rounded-[var(--app-radius-md)] border-[var(--app-border)] shadow-[var(--app-shadow-md)]">
           <ContextMenuItem
             onClick={() => onChange({ ...row, sets: '', reps: '', weight: '', dropSets: '', dropWeight: '' })}
-            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-semibold text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
+            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-medium text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
           >
             <Eraser size={14} /> Clear All Values
           </ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuItem
             onClick={() => {}}
-            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-semibold text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
+            className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-medium text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground"
           >
             <Copy size={14} /> Duplicate Row
           </ContextMenuItem>
-          <ContextMenuItem className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-semibold text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground">
+          <ContextMenuItem className="flex cursor-pointer items-center gap-2 rounded-[var(--app-radius-sm)] text-xs font-medium text-muted-foreground focus:bg-[var(--app-surface-muted)] focus:text-foreground">
             <MoveRight size={14} /> Move to {sessionKey === 'am' ? 'PM' : 'AM'} Session
           </ContextMenuItem>
         </ContextMenuContent>

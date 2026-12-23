@@ -44,16 +44,16 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
     <main className="min-h-screen overflow-hidden bg-[var(--app-bg)] text-foreground">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background shadow-[var(--app-shadow-sm)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]">
             <span className="text-xl font-bold">G</span>
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-normal">GymPlanner</p>
-            <p className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Training OS</p>
+            <p className="text-sm font-semibold">GymPlanner</p>
+            <p className="text-xs font-medium text-muted-foreground">Training OS</p>
           </div>
         </div>
 
-        <nav className="hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground md:flex">
+        <nav className="hidden items-center gap-6 text-xs font-medium text-muted-foreground md:flex">
           <a href="#workflow" className="transition-colors hover:text-foreground">Workflow</a>
           <a href="#showcase" className="transition-colors hover:text-foreground">Preview</a>
           <button onClick={onSignIn} className="transition-colors hover:text-foreground">Sign In</button>
@@ -62,12 +62,12 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
 
       <section className="mx-auto flex min-h-[calc(100vh-84px)] w-full max-w-7xl flex-col items-center justify-center px-5 pb-10 pt-8 text-center sm:px-8 lg:px-10">
         <div className="max-w-4xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground shadow-[var(--app-shadow-sm)]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-[var(--app-shadow-sm)]">
             <Sparkles size={14} />
             Plan. Log. Recover. Review.
           </div>
 
-          <h1 className="mx-auto max-w-4xl text-5xl font-semibold leading-[1.02] tracking-normal text-foreground sm:text-6xl lg:text-7xl">
+          <h1 className="mx-auto max-w-4xl text-5xl font-semibold leading-[1.02] text-foreground sm:text-6xl lg:text-7xl">
             Train with a plan, not guesswork.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-7 text-muted-foreground sm:text-lg">
@@ -77,7 +77,7 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               onClick={onStart}
-              className="h-12 rounded-[var(--app-radius-md)] bg-foreground px-6 text-sm font-semibold text-background shadow-[var(--app-shadow-sm)] hover:bg-foreground/90"
+              className="h-12 rounded-[var(--app-radius-md)] bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[var(--app-shadow-sm)] hover:bg-primary/90"
             >
               Start Planning
               <ArrowRight size={18} className="ml-2" />
@@ -97,7 +97,7 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
             {heroMetrics.map((metric) => (
               <div key={metric.label} className="border-r border-[var(--app-border)] px-4 py-4 last:border-r-0">
                 <p className="text-2xl font-semibold leading-none text-foreground">{metric.value}</p>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{metric.label}</p>
+                <p className="mt-1 text-xs font-medium text-muted-foreground">{metric.label}</p>
               </div>
             ))}
           </div>
@@ -133,7 +133,7 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
               <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-[var(--app-surface-muted)] text-foreground">
                 <feature.icon size={20} />
               </div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{feature.label}</p>
+              <p className="mb-2 text-xs font-medium text-muted-foreground">{feature.label}</p>
               <h2 className="text-lg font-semibold text-foreground">{feature.title}</h2>
               <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground">{feature.body}</p>
             </article>
@@ -145,14 +145,14 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
 
       <section id="preview" className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:px-10">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Daily Workflow</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-normal text-foreground sm:text-4xl">
+          <p className="text-xs font-medium text-muted-foreground">Daily Workflow</p>
+          <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
             One loop from plan to progress.
           </h2>
           <div className="mt-8 space-y-3">
             {workflowSteps.map((step, index) => (
               <div key={step} className="flex items-center gap-4 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] p-4 shadow-[var(--app-shadow-sm)]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground text-xs font-semibold text-background">
+                <span className="flex h-8 w-8 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary text-xs font-medium text-primary-foreground">
                   {index + 1}
                 </span>
                 <span className="text-sm font-semibold text-foreground">{step}</span>
@@ -165,10 +165,10 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-10">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-foreground p-8 text-background shadow-[var(--app-shadow-md)] md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-primary p-8 text-primary-foreground shadow-[var(--app-shadow-md)] md:flex-row md:items-center">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-normal text-background/70">Ready for the next block?</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-normal">Build your training week with intent.</h2>
+            <p className="text-xs font-medium text-primary-foreground/70">Ready for the next block?</p>
+            <h2 className="mt-2 text-3xl font-semibold">Build your training week with intent.</h2>
           </div>
           <Button
             onClick={onStart}
@@ -183,7 +183,7 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
       <footer className="border-t border-[var(--app-border)] bg-[var(--app-surface)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-normal text-foreground">GymPlanner</p>
+            <p className="text-sm font-semibold text-foreground">GymPlanner</p>
             <p className="mt-1 text-xs font-medium text-muted-foreground">Plan, log, recover, and review your training.</p>
           </div>
 
@@ -191,7 +191,7 @@ export default function LandingPage({ onStart, onSignIn, onOpenPlanner }) {
             href={githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-2 text-xs font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
+            className="inline-flex w-fit items-center gap-2 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-2 text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
           >
             <Github size={16} />
             GitHub
@@ -206,12 +206,12 @@ function ProductPreviewGrid() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <div className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] p-5 shadow-[var(--app-shadow-sm)]">
-        <p className="mb-4 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Training Plan</p>
+        <p className="mb-4 text-xs font-medium text-muted-foreground">Training Plan</p>
         {['Push Strength', 'Pull Volume', 'Legs + Core'].map((item, index) => (
           <div key={item} className="mb-3 flex items-center justify-between rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3">
             <div>
               <p className="text-sm font-semibold">{item}</p>
-              <p className="text-[10px] font-semibold uppercase text-muted-foreground">Day {index + 1}</p>
+              <p className="text-xs font-medium text-muted-foreground">Day {index + 1}</p>
             </div>
             <Dumbbell size={18} className="text-muted-foreground" />
           </div>
@@ -219,11 +219,11 @@ function ProductPreviewGrid() {
       </div>
 
       <div className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] p-5 shadow-[var(--app-shadow-sm)]">
-        <p className="mb-4 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Progress Signal</p>
+        <p className="mb-4 text-xs font-medium text-muted-foreground">Progress Signal</p>
         <div className="flex h-40 items-end gap-2 rounded-[var(--app-radius-md)] bg-[var(--app-surface-muted)] p-4">
           {[42, 58, 50, 72, 64, 86, 78].map((height, index) => (
             <div key={index} className="flex flex-1 items-end">
-              <div className="w-full rounded-t-[var(--app-radius-sm)] bg-foreground" style={{ height: `${height}%` }} />
+              <div className="w-full rounded-t-[var(--app-radius-sm)] bg-primary" style={{ height: `${height}%` }} />
             </div>
           ))}
         </div>

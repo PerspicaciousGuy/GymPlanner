@@ -81,7 +81,7 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
         <Button
           variant="ghost"
           onClick={() => setShowConsole(false)}
-          className="w-fit text-[11px] font-semibold uppercase tracking-normal text-muted-foreground hover:text-foreground flex items-center gap-2 group"
+          className="w-fit text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-2 group"
         >
           <ChevronRight size={14} className="rotate-180 group-hover:-translate-x-1 transition-transform" />
           Back to Profile
@@ -98,7 +98,7 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
       <PageHeader
         title="Profile"
         meta={(
-          <span className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             Account and preferences
           </span>
         )}
@@ -110,22 +110,22 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
             <div className="flex items-center gap-4">
               <Avatar className="h-14 w-14 border-4 border-[var(--app-surface)] shadow-[var(--app-shadow-sm)] ring-1 ring-[var(--app-border)] md:h-16 md:w-16">
                 <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.email || 'guest'}`} />
-                <AvatarFallback className="bg-foreground text-lg font-semibold text-background">
+                <AvatarFallback className="bg-primary text-lg font-semibold text-primary-foreground">
                   {user?.email?.[0].toUpperCase() || 'G'}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <h2 className="truncate text-xl font-semibold tracking-normal text-foreground md:text-2xl">
+                <h2 className="truncate text-xl font-semibold text-foreground md:text-2xl">
                   {user?.email?.split('@')[0] || 'guest'}
                 </h2>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+                <p className="mt-1 text-xs font-medium text-muted-foreground">
                   {user ? user.email : 'Offline / Local'}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Badge className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-normal text-foreground shadow-none">
+                  <Badge className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-1 text-xs font-medium text-foreground shadow-none">
                     {user ? 'Cloud Active' : 'Local Mode'}
                   </Badge>
-                  <Badge className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground shadow-none">
+                  <Badge className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-2.5 py-1 text-xs font-medium text-muted-foreground shadow-none">
                     {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                   </Badge>
                 </div>
@@ -136,14 +136,14 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
               <Button
                 onClick={handleLogout}
                 variant="outline"
-                className="h-10 rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] px-5 text-[10px] font-semibold uppercase tracking-normal text-foreground hover:bg-[var(--app-surface-muted)] md:h-11"
+                className="h-11 rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] px-5 text-xs font-medium text-foreground hover:bg-[var(--app-surface-muted)] md:h-11"
               >
                 <LogOut size={15} className="mr-2" /> Sign Out
               </Button>
             ) : (
               <Button
                 onClick={() => onNavigateToLogin?.()}
-                className="h-10 rounded-[var(--app-radius-md)] bg-foreground px-5 text-[10px] font-semibold uppercase tracking-normal text-background hover:bg-foreground/90 md:h-11"
+                className="h-11 rounded-[var(--app-radius-md)] bg-primary px-5 text-xs font-medium text-primary-foreground hover:bg-primary/90 md:h-11"
               >
                 <User size={15} className="mr-2" /> Sign In to Sync
               </Button>
@@ -155,8 +155,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
       <Panel className="p-5 md:p-7">
         <div className="mb-4 flex items-end justify-between gap-4 md:mb-5">
           <div>
-            <h2 className="text-xl font-semibold tracking-normal text-foreground">Preferences</h2>
-            <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">App behavior and display</p>
+            <h2 className="text-xl font-semibold text-foreground">Preferences</h2>
+            <p className="text-xs font-medium text-muted-foreground">App behavior and display</p>
           </div>
         </div>
 
@@ -167,16 +167,16 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
                 {settings.theme === 'dark' ? <Moon size={17} /> : <Sun size={17} />}
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-normal text-foreground">Appearance</p>
-                <p className="truncate text-[11px] font-medium tracking-normal text-muted-foreground">
-                  {settings.theme === 'dark' ? 'Racing Orange & Charcoal' : 'Legacy Indigo & White'}
+                <p className="text-xs font-medium text-foreground">Appearance</p>
+                <p className="truncate text-xs font-medium text-muted-foreground">
+                  {settings.theme === 'dark' ? 'Dark' : 'Light'}
                 </p>
               </div>
             </div>
             <Switch
               checked={settings.theme === 'dark'}
               onCheckedChange={handleToggleTheme}
-              className="data-[state=checked]:bg-foreground"
+              className="data-[state=checked]:bg-primary"
             />
           </div>
 
@@ -186,8 +186,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
                 <Scale size={17} />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-normal text-foreground">Weight Units</p>
-                <p className="text-[11px] font-medium tracking-normal text-muted-foreground">
+                <p className="text-xs font-medium text-foreground">Weight Units</p>
+                <p className="text-xs font-medium text-muted-foreground">
                   Currently: {settings.units === 'kg' ? 'Kilograms' : 'Pounds'}
                 </p>
               </div>
@@ -196,8 +196,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
               <button
                 onClick={() => handleToggleUnits('kg')}
                 className={cn(
-                  "rounded-[var(--app-radius-sm)] px-3 py-1 text-[10px] font-semibold transition-all",
-                  settings.units === 'kg' ? "bg-foreground text-background shadow-[var(--app-shadow-sm)]" : "text-muted-foreground hover:text-foreground"
+                  "rounded-[var(--app-radius-sm)] px-3 py-1 text-xs font-medium transition-all",
+                  settings.units === 'kg' ? "bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]" : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 KG
@@ -205,8 +205,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
               <button
                 onClick={() => handleToggleUnits('lbs')}
                 className={cn(
-                  "rounded-[var(--app-radius-sm)] px-3 py-1 text-[10px] font-semibold transition-all",
-                  settings.units === 'lbs' ? "bg-foreground text-background shadow-[var(--app-shadow-sm)]" : "text-muted-foreground hover:text-foreground"
+                  "rounded-[var(--app-radius-sm)] px-3 py-1 text-xs font-medium transition-all",
+                  settings.units === 'lbs' ? "bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]" : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 LBS
@@ -219,21 +219,21 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
       <Panel className="p-5 md:p-7">
         <div className="mb-4 flex items-center justify-between gap-4 md:mb-5">
           <div>
-            <h2 className="flex items-center gap-2 text-xl font-semibold tracking-normal text-foreground">
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-foreground">
               Nutrition Targets <Utensils size={18} className="text-[var(--app-accent)]" />
             </h2>
-            <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Daily goals on Health Hub</p>
+            <p className="text-xs font-medium text-muted-foreground">Daily goals on Health Hub</p>
           </div>
           <Switch
             checked={settings.nutritionGoals?.enabled}
             onCheckedChange={(checked) => handleUpdateNutrition('enabled', checked)}
-            className="data-[state=checked]:bg-foreground"
+            className="data-[state=checked]:bg-primary"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
-            <label className="flex items-center gap-1.5 px-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+            <label className="flex items-center gap-1.5 px-1 text-xs font-medium text-muted-foreground">
               Calories <Flame size={10} className="fill-foreground text-[var(--app-text-soft)]" />
             </label>
             <Input
@@ -244,7 +244,7 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
             />
           </div>
           <div className="space-y-2">
-            <label className="flex items-center gap-1.5 px-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+            <label className="flex items-center gap-1.5 px-1 text-xs font-medium text-muted-foreground">
               Protein <Zap size={10} className="fill-destructive text-destructive" />
             </label>
             <Input
@@ -255,7 +255,7 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
             />
           </div>
           <div className="space-y-2">
-            <label className="px-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Carbs</label>
+            <label className="px-1 text-xs font-medium text-muted-foreground">Carbs</label>
             <Input
               type="number"
               value={settings.nutritionGoals?.carbs || ''}
@@ -264,7 +264,7 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
             />
           </div>
           <div className="space-y-2">
-            <label className="px-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Fats</label>
+            <label className="px-1 text-xs font-medium text-muted-foreground">Fats</label>
             <Input
               type="number"
               value={settings.nutritionGoals?.fats || ''}
@@ -277,8 +277,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
 
       <Panel className="p-5 md:p-7">
         <div className="mb-5">
-          <h2 className="text-xl font-semibold tracking-normal text-foreground">Data & Tools</h2>
-          <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Sync, backup, and internal controls</p>
+          <h2 className="text-xl font-semibold text-foreground">Data & Tools</h2>
+          <p className="text-xs font-medium text-muted-foreground">Sync, backup, and internal controls</p>
         </div>
 
         <div className="grid gap-3">
@@ -289,8 +289,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
           >
             <RefreshCw size={16} className="mr-3 text-muted-foreground" />
             <span className="flex flex-col">
-              <span className="text-[11px] font-semibold uppercase tracking-normal text-foreground">Manual Data Sync</span>
-              <span className="text-[10px] font-medium tracking-normal text-muted-foreground">Refresh local and cloud records</span>
+              <span className="text-xs font-medium text-foreground">Manual Data Sync</span>
+              <span className="text-xs font-medium text-muted-foreground">Refresh local and cloud records</span>
             </span>
           </Button>
 
@@ -301,8 +301,8 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
           >
             <Download size={16} className="mr-3 text-muted-foreground" />
             <span className="flex flex-col">
-              <span className="text-[11px] font-semibold uppercase tracking-normal text-foreground">Export JSON Backup</span>
-              <span className="text-[10px] font-medium tracking-normal text-muted-foreground">Download all browser-stored app data</span>
+              <span className="text-xs font-medium text-foreground">Export JSON Backup</span>
+              <span className="text-xs font-medium text-muted-foreground">Download all browser-stored app data</span>
             </span>
           </Button>
 
@@ -312,15 +312,15 @@ export default function ProfilePage({ authState, onDataRefreshed, onSettingsChan
             className="group flex min-h-20 items-center justify-between gap-4 rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-4 text-left transition-colors hover:border-[var(--app-border-strong)]"
           >
             <span className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground">
                 <Database size={17} />
               </span>
               <span>
                 <span className="mb-1 flex items-center gap-2">
-                  <Badge className="rounded-[var(--app-radius-sm)] border-none bg-foreground px-2 py-0.5 text-[8px] font-semibold uppercase tracking-normal text-background shadow-none">Internal</Badge>
-                  <span className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Control Center</span>
+                  <Badge className="rounded-[var(--app-radius-sm)] border-none bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground shadow-none">Internal</Badge>
+                  <span className="text-xs font-medium text-muted-foreground">Control Center</span>
                 </span>
-                <span className="block text-sm font-semibold tracking-normal text-foreground">Manage training data and exercise libraries.</span>
+                <span className="block text-sm font-semibold text-foreground">Manage training data and exercise libraries.</span>
               </span>
             </span>
             <Settings className="h-4 w-4 shrink-0 text-[var(--app-accent)] transition-transform group-hover:rotate-45" />

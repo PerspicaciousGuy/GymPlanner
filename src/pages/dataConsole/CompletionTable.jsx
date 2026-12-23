@@ -43,7 +43,7 @@ export function CompletionTable({
             return (
               <TableRow key={day} className={consoleRowClass}>
                 <TableCell className="px-4 py-3 font-semibold italic text-foreground">{day}</TableCell>
-                <TableCell className="px-4 py-3 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{dateDisplay}</TableCell>
+                <TableCell className="px-4 py-3 text-xs font-medium text-muted-foreground">{dateDisplay}</TableCell>
                 {['am', 'pm'].map((session) => {
                   const value = dayData?.[session];
                   const status = value === true ? 'done' : value === 'skipped' ? 'skipped' : '';
@@ -53,7 +53,7 @@ export function CompletionTable({
                   if (isInactive && !status) {
                     return (
                       <TableCell key={session} className="px-4 py-2 opacity-35">
-                        <span className="ml-4 text-[10px] font-semibold tracking-normal text-muted-foreground">-</span>
+                        <span className="ml-4 text-xs font-medium text-muted-foreground">-</span>
                       </TableCell>
                     );
                   }
@@ -64,7 +64,7 @@ export function CompletionTable({
                         value={status}
                         onChange={(event) => onSetCompletionCell(dateKey, session, event.target.value)}
                         className={cn(
-                          "rounded-[var(--app-radius-sm)] border px-3 py-1.5 text-[10px] font-semibold underline-offset-2 transition-colors focus:outline-none",
+                          "rounded-[var(--app-radius-sm)] border px-3 py-1.5 text-xs font-medium underline-offset-2 transition-colors focus:outline-none",
                           status === 'done'
                             ? "border-[var(--app-border-strong)] bg-[var(--app-accent-soft)] text-foreground"
                             : status === 'skipped'

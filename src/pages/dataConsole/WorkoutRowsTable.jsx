@@ -52,9 +52,9 @@ export function WorkoutRowsTable({
         <TableBody className={consoleTableBodyClass}>
           {visibleWorkoutRows.map(({ row, idx }, visibleIdx) => (
             <TableRow key={`workout-row-${idx}`} className={consoleRowClass}>
-              <TableCell className="px-3 py-2 text-[10px] font-semibold text-muted-foreground/45">{visibleIdx + 1}</TableCell>
+              <TableCell className="px-3 py-2 text-xs font-medium text-muted-foreground/45">{visibleIdx + 1}</TableCell>
               <TableCell className="px-3 py-2">
-                <span className="text-[11px] font-semibold italic text-foreground">{row.day}</span>
+                <span className="text-xs font-medium italic text-foreground">{row.day}</span>
               </TableCell>
               <TableCell className="px-3 py-2">
                 <Input
@@ -74,7 +74,7 @@ export function WorkoutRowsTable({
                 <select
                   value={row.session}
                   onChange={(event) => onUpdateWorkoutRow(idx, 'session', event.target.value)}
-                  className="w-full rounded-[var(--app-radius-sm)] border border-transparent bg-transparent px-1 py-1 text-[10px] font-semibold uppercase tracking-normal text-foreground outline-none transition-colors focus:border-[var(--app-border)] focus:bg-[var(--app-surface)]"
+                  className="w-full rounded-[var(--app-radius-sm)] border border-transparent bg-transparent px-1 py-1 text-xs font-medium text-foreground outline-none transition-colors focus:border-[var(--app-border)] focus:bg-[var(--app-surface)]"
                 >
                   <option value="am">{s1Label}</option>
                   <option value="pm">{s2Label}</option>

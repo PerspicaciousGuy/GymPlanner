@@ -73,11 +73,11 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
       <div className="flex items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-surface)] px-4 pb-3 pt-4 shadow-[var(--app-shadow-sm)]">
         <button
           onClick={onBack}
-          className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+          className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
         >
           <ArrowLeft size={22} />
         </button>
-        <h1 className="text-lg font-semibold tracking-normal text-foreground">Create Meal</h1>
+        <h1 className="text-lg font-semibold text-foreground">Create Meal</h1>
         <div className="w-10" />
       </div>
 
@@ -104,7 +104,7 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
               <Flame size={22} className="text-muted-foreground" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Calories</p>
+              <p className="text-xs font-medium text-muted-foreground">Calories</p>
               <p className="text-2xl font-semibold text-foreground">{totals.calories}</p>
             </div>
           </CardContent>
@@ -121,7 +121,7 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
               <CardContent className="p-3 flex flex-col items-start gap-1">
                 <div className="flex items-center gap-1.5">
                   <macro.icon size={12} className={macro.color} />
-                  <span className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{macro.label}</span>
+                  <span className="text-xs font-medium text-muted-foreground">{macro.label}</span>
                 </div>
                 <span className="text-lg font-semibold text-foreground">{totals[macro.key]}g</span>
               </CardContent>
@@ -132,7 +132,7 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
         {/* Meal Items Section */}
         <div className="flex items-center justify-center mb-4">
           <UtensilsCrossed size={20} className="text-muted-foreground/40 mr-2" />
-          <h3 className="text-center text-lg font-semibold tracking-normal text-foreground">
+          <h3 className="text-center text-lg font-semibold text-foreground">
             Meal Items
           </h3>
         </div>
@@ -160,7 +160,7 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => updateServings(idx, -0.5)}
-                        className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] border border-[var(--app-border)] text-xs font-semibold text-muted-foreground hover:text-foreground"
+                        className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] border border-[var(--app-border)] text-xs font-medium text-muted-foreground hover:text-foreground"
                       >
                         -
                       </button>
@@ -182,19 +182,19 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
                                  setEditingIndex(null);
                              }
                           }}
-                          className="w-10 border-b-2 border-foreground bg-transparent text-center text-xs font-semibold text-foreground outline-none"
+                          className="w-10 border-b-2 border-foreground bg-transparent text-center text-xs font-medium text-foreground outline-none"
                         />
                       ) : (
                         <span 
                           onClick={() => setEditingIndex(idx)}
-                          className="w-10 cursor-pointer text-center text-xs font-semibold text-foreground hover:text-muted-foreground"
+                          className="w-10 cursor-pointer text-center text-xs font-medium text-foreground hover:text-muted-foreground"
                         >
                             {item.servings}
                         </span>
                       )}
                       <button
                         onClick={() => updateServings(idx, 0.5)}
-                        className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] border border-[var(--app-border)] text-xs font-semibold text-muted-foreground hover:text-foreground"
+                        className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] border border-[var(--app-border)] text-xs font-medium text-muted-foreground hover:text-foreground"
                       >
                         +
                       </button>
@@ -251,7 +251,7 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
             onSaveMeal(meal, true);
           }}
           disabled={mealItems.length === 0}
-          className="h-14 flex-[2] rounded-[var(--app-radius-md)] bg-foreground text-base font-semibold text-background shadow-[var(--app-shadow-md)] transition-colors hover:bg-foreground/90 disabled:opacity-40"
+          className="h-14 flex-[2] rounded-[var(--app-radius-md)] bg-primary text-base font-semibold text-primary-foreground shadow-[var(--app-shadow-md)] transition-colors hover:bg-primary/90 disabled:opacity-40"
         >
           Save & Log Meal
         </Button>
@@ -271,11 +271,11 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
             <div className="flex items-center gap-3 px-4 pt-4 pb-2">
               <button
                 onClick={() => { setShowSearch(false); setSearchQuery(''); }}
-                className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+                className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
               >
                 <ArrowLeft size={22} className="text-foreground" />
               </button>
-              <h1 className="text-lg font-semibold tracking-normal text-foreground">Add Item</h1>
+              <h1 className="text-lg font-semibold text-foreground">Add Item</h1>
             </div>
 
             {/* Search Input */}
@@ -301,7 +301,7 @@ export default function CreateMealPage({ onBack, onSaveMeal }) {
             {/* Search Results */}
             <div className="flex-1 overflow-y-auto px-4 pb-8">
               {!searchQuery.trim() && (
-                <p className="mb-3 text-xs font-semibold uppercase tracking-normal text-muted-foreground">Popular Items</p>
+                <p className="mb-3 text-xs font-medium text-muted-foreground">Popular Items</p>
               )}
               <div className="space-y-2">
                 {searchResults.map(food => (

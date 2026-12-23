@@ -11,14 +11,14 @@ export function DataConsoleTabs({ activeTab, onSetActiveTab }) {
         <button
           key={tab.key}
           onClick={() => onSetActiveTab(tab.key)}
-          className={`relative shrink-0 px-3 pb-3 text-[11px] font-semibold uppercase tracking-normal transition-colors md:text-xs ${activeTab === tab.key
+          className={`relative shrink-0 px-3 pb-3 text-xs font-medium   transition-colors md:text-xs ${activeTab === tab.key
             ? 'text-foreground'
             : 'text-muted-foreground hover:text-foreground'
           }`}
         >
           {tab.label}
           {activeTab === tab.key && (
-            <div className="absolute bottom-0 left-2 right-2 h-0.5 rounded-[var(--app-radius-sm)] bg-foreground" />
+            <div className="absolute bottom-0 left-2 right-2 h-0.5 rounded-[var(--app-radius-sm)] bg-primary" />
           )}
         </button>
       ))}

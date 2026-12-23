@@ -50,10 +50,10 @@ export function CycleSlotCard({ slot, index, onUpdate, onDelete, templates }) {
             <GripVertical size={16} />
           </div>
           <div className={cn(
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] text-[10px] font-semibold",
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] text-xs font-medium",
             isRest
               ? "bg-[var(--app-surface)] text-muted-foreground"
-              : "bg-foreground text-background shadow-[var(--app-shadow-sm)]"
+              : "bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]"
           )}>
             {index + 1}
           </div>
@@ -65,7 +65,7 @@ export function CycleSlotCard({ slot, index, onUpdate, onDelete, templates }) {
             value={slot.name}
             onChange={(e) => onUpdate({ name: e.target.value })}
             className={cn(
-              "w-full border-none bg-transparent text-sm font-semibold tracking-normal outline-none",
+              "w-full border-none bg-transparent text-sm font-semibold outline-none",
               isRest ? "text-muted-foreground italic" : "text-foreground"
             )}
             placeholder={isRest ? "Rest Day" : "Workout Name..."}
@@ -76,7 +76,7 @@ export function CycleSlotCard({ slot, index, onUpdate, onDelete, templates }) {
         <Badge
           variant="outline"
           className={cn(
-            "shrink-0 rounded-[var(--app-radius-sm)] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-normal",
+            "shrink-0 rounded-[var(--app-radius-sm)] px-2.5 py-1 text-xs font-medium",
             isRest
               ? "bg-[var(--app-surface-muted)] text-muted-foreground border-[var(--app-border)]"
               : "bg-[var(--app-accent-soft)] text-foreground border-[var(--app-border)]"
@@ -96,7 +96,7 @@ export function CycleSlotCard({ slot, index, onUpdate, onDelete, templates }) {
               variant="ghost" size="icon"
               onClick={() => setExpanded(!expanded)}
               className={cn(
-                "h-7 w-7 rounded-[var(--app-radius-sm)] transition-colors",
+                "h-11 w-11 rounded-[var(--app-radius-sm)] transition-colors",
                 expanded 
                   ? "bg-[var(--app-accent-soft)] text-foreground"
                   : "bg-[var(--app-surface-muted)] text-muted-foreground hover:bg-[var(--app-surface-raised)] hover:text-foreground"
@@ -109,7 +109,7 @@ export function CycleSlotCard({ slot, index, onUpdate, onDelete, templates }) {
           <Button
             variant="ghost" size="icon"
             onClick={onDelete}
-            className="h-7 w-7 rounded-[var(--app-radius-sm)] bg-destructive/10 text-destructive transition-colors hover:bg-destructive/10"
+            className="h-11 w-11 rounded-[var(--app-radius-sm)] bg-destructive/10 text-destructive transition-colors hover:bg-destructive/10"
           >
             <Trash2 size={12} strokeWidth={2.5} />
           </Button>

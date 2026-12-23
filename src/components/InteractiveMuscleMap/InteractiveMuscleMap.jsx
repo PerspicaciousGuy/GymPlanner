@@ -12,7 +12,7 @@ const VIEW_OPTIONS = [
 const LEGACY_VIEWS = { anterior: 'front', posterior: 'rear', both: 'both' };
 const MODEL_OPTIONS = [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }];
 const BODY_VIEW_COUNT = 2;
-const controlClass = 'rounded-[var(--app-radius-sm)] px-3 py-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-accent)]';
+const controlClass = 'rounded-[var(--app-radius-sm)] px-3 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-accent)]';
 
 function MapChoices({ label, options, value, onChange }) {
   return (
@@ -20,7 +20,7 @@ function MapChoices({ label, options, value, onChange }) {
       {options.map(option => (
         <button key={option.value} type="button" aria-pressed={value === option.value}
           onClick={() => onChange(option.value)} className={cn(controlClass,
-            value === option.value ? 'bg-foreground text-background' : 'text-muted-foreground')}>
+            value === option.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground')}>
           {option.label}
         </button>
       ))}

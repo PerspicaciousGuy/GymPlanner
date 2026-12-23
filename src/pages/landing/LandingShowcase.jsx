@@ -89,8 +89,8 @@ export default function LandingShowcase() {
     <section id="showcase" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
       <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">Product Screens</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-normal text-foreground sm:text-4xl">
+          <p className="text-xs font-medium text-muted-foreground">Product Screens</p>
+          <h2 className="mt-3 text-3xl font-semibold text-foreground sm:text-4xl">
             A planner that looks like the work you actually do.
           </h2>
           <p className="mt-4 text-sm font-medium leading-6 text-muted-foreground sm:text-base">
@@ -122,11 +122,11 @@ export default function LandingShowcase() {
 
       <div className="grid gap-5 lg:grid-cols-[0.36fr_0.64fr]">
         <aside className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] p-5 shadow-[var(--app-shadow-sm)]">
-          <div className="flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background">
+          <div className="flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground">
             <ActiveIcon size={21} />
           </div>
-          <p className="mt-5 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">{activeSlide.eyebrow}</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-normal text-foreground">{activeSlide.title}</h3>
+          <p className="mt-5 text-xs font-medium text-muted-foreground">{activeSlide.eyebrow}</p>
+          <h3 className="mt-2 text-2xl font-semibold text-foreground">{activeSlide.title}</h3>
           <p className="mt-4 text-sm font-medium leading-6 text-muted-foreground">{activeSlide.description}</p>
 
           <div className="mt-6 grid gap-2">
@@ -135,9 +135,9 @@ export default function LandingShowcase() {
                 key={slide.title}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`flex items-center justify-between rounded-[var(--app-radius-md)] border px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-normal transition-colors ${
+                className={`flex items-center justify-between rounded-[var(--app-radius-md)] border px-3 py-2.5 text-left text-xs font-medium   transition-colors ${
                   index === activeIndex
-                    ? 'border-foreground bg-foreground text-background'
+                    ? 'border-foreground bg-primary text-primary-foreground'
                     : 'border-[var(--app-border)] bg-[var(--app-surface)] text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground'
                 }`}
               >
@@ -152,10 +152,10 @@ export default function LandingShowcase() {
           <div className="border-b border-[var(--app-border)] px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">GymPlanner</p>
+                <p className="text-xs font-medium text-muted-foreground">GymPlanner</p>
                 <p className="text-sm font-semibold text-foreground">{activeSlide.title}</p>
               </div>
-              <div className="rounded-[var(--app-radius-sm)] bg-foreground px-3 py-1.5 text-[10px] font-semibold uppercase text-background">
+              <div className="rounded-[var(--app-radius-sm)] bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
                 Live screen
               </div>
             </div>

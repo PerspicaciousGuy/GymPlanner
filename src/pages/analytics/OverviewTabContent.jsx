@@ -20,16 +20,16 @@ import { AnalyticsStatCard } from './AnalyticsStatCard';
 import { CustomVolumeTooltip } from './AnalyticsTooltips';
 
 const analyticsPanelTitleClass =
-  "flex items-center gap-2 text-sm font-semibold uppercase tracking-normal text-foreground";
+  "flex items-center gap-2 text-sm font-semibold   text-foreground";
 
 const analyticsPanelMetaClass =
-  "mt-1 text-[10px] font-medium uppercase tracking-normal text-muted-foreground";
+  "mt-1 text-xs font-medium   text-muted-foreground";
 
 const analyticsEmptyStateClass =
   "flex h-[300px] flex-col items-center justify-center rounded-[var(--app-radius-md)] border border-dashed border-[var(--app-border)] bg-[var(--app-surface-muted)] text-center text-muted-foreground";
 
 const metricToggleButtonClass =
-  "rounded-[var(--app-radius-sm)] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-normal transition-all";
+  "rounded-[var(--app-radius-sm)] px-3 py-1.5 text-xs font-medium   transition-all";
 
 export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, setMuscleMetric }) {
   return (
@@ -91,7 +91,7 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                     <Zap size={18} className="text-primary-foreground fill-primary" />
                   </div>
                   <div className="min-w-0">
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-normal text-primary">Peak Performance</p>
+                    <p className="mb-1.5 text-xs font-medium text-primary">Peak Performance</p>
                     <p className="text-sm font-medium leading-snug text-foreground">
                       Your highest volume was <span className="font-semibold text-primary">{(analyticsData.insights.highestVolumeDay?.volume / 1000).toFixed(1)}t</span> on <span className="font-semibold underline decoration-primary/30 decoration-2 underline-offset-2">{analyticsData.insights.highestVolumeDay?.displayDate}</span>.
                     </p>
@@ -103,7 +103,7 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                     <Target size={18} className="text-foreground" />
                   </div>
                   <div className="min-w-0">
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-normal text-foreground">Primary Focus</p>
+                    <p className="mb-1.5 text-xs font-medium text-foreground">Primary Focus</p>
                     <p className="text-sm font-medium leading-snug text-foreground">
                       <span className="font-semibold text-foreground">{analyticsData.insights.topMuscle?.name || 'Nothing'}</span> is your most trained muscle group with <span className="font-semibold text-foreground">{analyticsData.insights.topMuscle?.sets || 0} sets</span>.
                     </p>
@@ -115,7 +115,7 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                     <Award size={18} className="text-[var(--app-text-soft)]" />
                   </div>
                   <div className="min-w-0">
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-normal text-[var(--app-text-soft)]">Top Movement</p>
+                    <p className="mb-1.5 text-xs font-medium text-[var(--app-text-soft)]">Top Movement</p>
                     <p className="text-sm font-medium leading-snug text-foreground">
                       You've performed <span className="font-semibold text-foreground">{analyticsData.insights.topExercise?.name || 'Nothing'}</span> the most, recording <span className="font-semibold text-[var(--app-text-soft)]">{analyticsData.insights.topExercise?.count || 0} sessions</span>.
                     </p>
@@ -138,8 +138,8 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                 {analyticsData.volumeHistory.length === 0 ? (
                   <div className={analyticsEmptyStateClass}>
                     <Activity size={32} className="mb-2 opacity-20" />
-                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-normal">No volume data for this period</p>
-                    <p className="text-[10px] text-muted-foreground font-medium max-w-[200px] text-center mt-1">Log workouts and mark them as complete to see trends.</p>
+                    <p className="mt-2 text-xs font-medium">No volume data for this period</p>
+                    <p className="text-xs text-muted-foreground font-medium max-w-[200px] text-center mt-1">Log workouts and mark them as complete to see trends.</p>
                   </div>
                 ) : (
                   <div className="h-[300px] w-full min-w-0" style={{ minHeight: '300px' }}>
@@ -218,7 +218,7 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                 {analyticsData.muscleData.length === 0 ? (
                   <div className="flex h-[250px] flex-col items-center justify-center rounded-[var(--app-radius-md)] border border-dashed border-[var(--app-border)] bg-[var(--app-surface-muted)] text-center text-muted-foreground">
                     <Target size={32} className="mb-2 opacity-20" />
-                    <p className="text-[10px] font-semibold uppercase tracking-normal">No muscle data yet</p>
+                    <p className="text-xs font-medium">No muscle data yet</p>
                   </div>
                 ) : (() => {
                   const currentMap = analyticsData.muscleData;
@@ -276,12 +276,12 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                 <div className="mt-4 space-y-2">
                   <div className="flex items-center gap-4 mb-2">
                     <div className="flex items-center gap-1.5">
-                      <div className="h-1 w-2.5 rounded-[var(--app-radius-sm)] bg-foreground" />
-                      <span className="text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Current</span>
+                      <div className="h-1 w-2.5 rounded-[var(--app-radius-sm)] bg-primary" />
+                      <span className="text-xs font-medium text-muted-foreground">Current</span>
                     </div>
                     <div className="flex items-center gap-1.5 opacity-50">
                       <div className="h-1 w-2.5 rounded-[var(--app-radius-sm)] border border-[var(--app-border-strong)] border-dashed" />
-                      <span className="text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Previous</span>
+                      <span className="text-xs font-medium text-muted-foreground">Previous</span>
                     </div>
                   </div>
 
@@ -294,19 +294,19 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                     return (
                       <div key={item.name} className="group relative flex items-center justify-between overflow-hidden rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3 transition-all hover:border-[var(--app-border-strong)]">
                         <div className="flex items-center gap-3">
-                          <div className="h-2 w-2 rounded-[var(--app-radius-sm)] bg-foreground" />
-                          <span className="text-[10px] font-semibold uppercase tracking-normal text-foreground">{item.name}</span>
+                          <div className="h-2 w-2 rounded-[var(--app-radius-sm)] bg-primary" />
+                          <span className="text-xs font-medium text-foreground">{item.name}</span>
                         </div>
                         <div className="flex items-center gap-3">
                           {diff !== 0 && (
                             <span className={cn(
-                              "text-[9px] font-semibold tracking-normal",
+                              "text-xs font-medium",
                               diff > 0 ? "text-foreground" : "text-destructive"
                             )}>
                               {diff > 0 ? '+' : ''}{diff}%
                             </span>
                           )}
-                          <span className="text-[10px] font-semibold text-primary">
+                          <span className="text-xs font-medium text-primary">
                             {currVal.toLocaleString()} {muscleMetric === 'sets' ? 'Sets' : 'kg'}
                           </span>
                         </div>
@@ -335,17 +335,17 @@ export function OverviewTabContent({ analyticsData, timeRange, muscleMetric, set
                       <div className="absolute right-0 top-0 p-4 opacity-5 group-hover:opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-all">
                         <Trophy size={64} className="text-foreground" />
                       </div>
-                      <p className="mb-2 truncate pr-6 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground" title={pr.name}>
+                      <p className="mb-2 truncate pr-6 text-xs font-medium text-muted-foreground" title={pr.name}>
                         {pr.name}
                       </p>
                       <div className="flex items-end gap-1 mb-1">
                         <span className="text-2xl font-semibold text-foreground leading-none">{pr.weight}</span>
                         <span className="text-xs font-bold text-muted-foreground mb-0.5">kg</span>
                       </div>
-                      <div className="inline-flex items-center gap-1 rounded-[var(--app-radius-sm)] bg-muted px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">
+                      <div className="inline-flex items-center gap-1 rounded-[var(--app-radius-sm)] bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                         <History size={8} /> {pr.reps} Reps
                       </div>
-                      <p className="text-[9px] font-semibold text-muted-foreground mt-3">{formatDateDisplay(pr.date)}</p>
+                      <p className="text-xs font-medium text-muted-foreground mt-3">{formatDateDisplay(pr.date)}</p>
                     </div>
                   ))}
                 </div>

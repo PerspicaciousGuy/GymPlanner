@@ -57,15 +57,15 @@ function MacroMetricCard({ metric, showGoals }) {
     <Panel className="h-full">
       <div className="flex h-full flex-col p-3 md:p-6">
         <div className="mb-4">
-          <p className="truncate text-xs font-semibold text-foreground">
+          <p className="truncate text-xs font-medium text-foreground">
             {metric.eaten}
             {showGoals && (
-              <span className="whitespace-nowrap text-[10px] font-semibold text-muted-foreground">
+              <span className="whitespace-nowrap text-xs font-medium text-muted-foreground">
                 {' '}/ {metric.goal}{metric.unit || 'g'}
               </span>
             )}
           </p>
-          <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">
+          <p className="mt-0.5 text-xs font-medium text-muted-foreground">
             {metric.label} eaten
           </p>
         </div>
@@ -126,7 +126,7 @@ export function HealthNutritionTab({
                 <Panel className="overflow-hidden">
                   <div className="flex items-center justify-between p-4 md:p-6">
                     <div>
-                      <h2 className="text-3xl font-semibold tracking-normal text-foreground md:text-4xl">
+                      <h2 className="text-3xl font-semibold text-foreground md:text-4xl">
                         {eaten.calories}
                         {showGoals && (
                           <span className="text-lg font-semibold text-muted-foreground md:text-xl">
@@ -134,7 +134,7 @@ export function HealthNutritionTab({
                           </span>
                         )}
                       </h2>
-                      <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground md:text-xs">
+                      <p className="mt-0.5 text-xs font-medium text-muted-foreground md:text-xs">
                         Calories eaten
                       </p>
                     </div>
@@ -163,13 +163,13 @@ export function HealthNutritionTab({
                 </div>
                 <Panel className="p-6">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold uppercase tracking-normal text-foreground">Health Score</h3>
+                    <h3 className="text-sm font-semibold text-foreground">Health Score</h3>
                     <span className="text-lg font-semibold text-foreground">
                       0<span className="text-xs text-muted-foreground"> / 10</span>
                     </span>
                   </div>
                   <div className="mb-6 h-1.5 w-full overflow-hidden rounded-[var(--app-radius-sm)] bg-[var(--app-surface-muted)]">
-                    <div className="h-full w-[10%] rounded-[var(--app-radius-sm)] bg-foreground" />
+                    <div className="h-full w-[10%] rounded-[var(--app-radius-sm)] bg-primary" />
                   </div>
                   <p className="text-xs font-medium leading-relaxed text-muted-foreground">
                     Carbs and fats are on track. You're low on calories and protein, which can slow weight loss and impact muscle retention.
@@ -186,7 +186,7 @@ export function HealthNutritionTab({
                       <p className="text-2xl font-semibold text-foreground md:text-3xl">
                         107<span className="text-sm font-semibold text-muted-foreground md:text-base"> / 10000</span>
                       </p>
-                      <p className="mt-0.5 text-[11px] font-semibold text-muted-foreground md:text-xs">Steps Today</p>
+                      <p className="mt-0.5 text-xs font-medium text-muted-foreground md:text-xs">Steps Today</p>
                     </div>
                     <div className="mt-auto flex flex-col items-center justify-center pb-1">
                       <ProgressRing
@@ -204,15 +204,15 @@ export function HealthNutritionTab({
                       <Flame className="h-5 w-5 text-foreground" />
                       <p className="text-2xl font-semibold text-foreground md:text-3xl">2</p>
                     </div>
-                    <p className="mt-0.5 text-left text-[11px] font-semibold text-muted-foreground md:text-xs">Calories burned</p>
+                    <p className="mt-0.5 text-left text-xs font-medium text-muted-foreground md:text-xs">Calories burned</p>
 
                     <div className="mt-4 flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground text-background">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary text-primary-foreground">
                         <Footprints className="h-3.5 w-3.5" strokeWidth={2.5} />
                       </div>
                       <div className="flex flex-col items-start gap-0.5">
-                        <span className="text-[11px] font-semibold leading-none text-foreground">Steps</span>
-                        <span className="mt-0.5 rounded-[var(--app-radius-sm)] bg-[var(--app-surface-muted)] px-2 py-0.5 text-[10px] font-semibold leading-none text-muted-foreground">
+                        <span className="text-xs font-medium leading-none text-foreground">Steps</span>
+                        <span className="mt-0.5 rounded-[var(--app-radius-sm)] bg-[var(--app-surface-muted)] px-2 py-0.5 text-xs font-medium leading-none text-muted-foreground">
                           +2
                         </span>
                       </div>
@@ -226,7 +226,7 @@ export function HealthNutritionTab({
                       <GlassWater className="h-6 w-6 text-foreground/70" strokeWidth={1.5} />
                     </div>
                     <div className="flex min-w-0 flex-col items-start">
-                      <p className="mb-1 text-[13px] font-semibold text-foreground md:text-sm">Water</p>
+                      <p className="mb-1 text-sm font-semibold text-foreground md:text-sm">Water</p>
                       <div className="flex items-center gap-1.5">
                         <p className="text-base font-semibold leading-none text-foreground">{waterIntake} ml</p>
                         <Settings className="h-4 w-4 text-muted-foreground/60 transition-colors hover:text-muted-foreground" strokeWidth={2} />
@@ -239,7 +239,7 @@ export function HealthNutritionTab({
                         logWater(dateKey, -250);
                         onSetLogVersion(version => version + 1);
                       }}
-                      className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
+                      className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
                     >
                       <Minus size={18} strokeWidth={2} />
                     </button>
@@ -248,7 +248,7 @@ export function HealthNutritionTab({
                         logWater(dateKey, 250);
                         onSetLogVersion(version => version + 1);
                       }}
-                      className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground text-background transition-colors hover:bg-foreground/90"
+                      className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
                     >
                       <Plus size={18} strokeWidth={2.5} />
                     </button>
@@ -267,16 +267,16 @@ export function HealthNutritionTab({
             onClick={() => onSetCurrentSlide(slideIndex)}
             className={cn(
               "h-1.5 rounded-[var(--app-radius-sm)] transition-all duration-300",
-              currentSlide === slideIndex ? "w-4 bg-foreground" : "w-1.5 bg-[var(--app-border)]"
+              currentSlide === slideIndex ? "w-4 bg-primary" : "w-1.5 bg-[var(--app-border)]"
             )}
           />
         ))}
       </div>
 
       <div className="space-y-4 pt-4">
-        <h3 className="flex items-center justify-between text-lg font-semibold tracking-normal text-foreground">
+        <h3 className="flex items-center justify-between text-lg font-semibold text-foreground">
           Recently Logged
-          <Button variant="ghost" size="sm" className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+          <Button variant="ghost" size="sm" className="text-xs font-medium text-muted-foreground">
             See All
           </Button>
         </h3>
@@ -312,15 +312,15 @@ export function HealthNutritionTab({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <h4 className="truncate text-sm font-semibold text-foreground">{entry.food?.name}</h4>
-                      <span className="whitespace-nowrap rounded-[var(--app-radius-sm)] bg-[var(--app-surface-muted)] px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                      <span className="whitespace-nowrap rounded-[var(--app-radius-sm)] bg-[var(--app-surface-muted)] px-2 py-0.5 text-xs font-medium text-muted-foreground">
                         {entry.servings} serving{entry.servings !== 1 ? 's' : ''}
                       </span>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="text-xs font-semibold text-foreground/70">{Math.round(entry.food?.calories * entry.servings)} cal</span>
-                      <span className="text-[10px] font-semibold text-muted-foreground">P: {Math.round(entry.food?.protein * entry.servings)}g</span>
-                      <span className="text-[10px] font-semibold text-muted-foreground">C: {Math.round(entry.food?.carbs * entry.servings)}g</span>
-                      <span className="text-[10px] font-semibold text-muted-foreground">F: {Math.round(entry.food?.fats * entry.servings)}g</span>
+                      <span className="text-xs font-medium text-foreground/70">{Math.round(entry.food?.calories * entry.servings)} cal</span>
+                      <span className="text-xs font-medium text-muted-foreground">P: {Math.round(entry.food?.protein * entry.servings)}g</span>
+                      <span className="text-xs font-medium text-muted-foreground">C: {Math.round(entry.food?.carbs * entry.servings)}g</span>
+                      <span className="text-xs font-medium text-muted-foreground">F: {Math.round(entry.food?.fats * entry.servings)}g</span>
                     </div>
                   </div>
                 </div>
@@ -330,7 +330,7 @@ export function HealthNutritionTab({
                     removeFoodFromLog(dateKey, entry.id);
                     onSetLogVersion(version => version + 1);
                   }}
-                  className="relative z-10 flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground/40 transition-colors hover:bg-destructive/10 hover:text-destructive"
+                  className="relative z-10 flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground/40 transition-colors hover:bg-destructive/10 hover:text-destructive"
                 >
                   <Trash2 size={18} />
                 </button>

@@ -50,7 +50,7 @@ export function AnalyticsStatCard({ title, value, subtitle, icon, iconColor, bgC
           </div>
           {trend !== undefined && trend !== null && (
             <div className={cn(
-              "flex items-center gap-0.5 rounded-[var(--app-radius-sm)] px-1.5 py-0.5 text-[9px] font-semibold",
+              "flex items-center gap-0.5 rounded-[var(--app-radius-sm)] px-1.5 py-0.5 text-xs font-medium",
               trend >= 0 ? 'bg-[var(--app-accent-soft)] text-foreground' : 'bg-destructive/10 text-destructive',
               isMicro ? "absolute right-0 top-0" : ""
             )}>
@@ -61,8 +61,8 @@ export function AnalyticsStatCard({ title, value, subtitle, icon, iconColor, bgC
         </div>
         <div className={cn("mt-4 flex-grow", isMicro && "mt-3")}>
           <p className={cn(
-            "mb-0.5 truncate font-semibold uppercase tracking-normal text-muted-foreground",
-            isMicro ? "text-[8px]" : "text-[10px]"
+            "mb-0.5 truncate font-semibold text-muted-foreground",
+            isMicro ? "text-xs" : "text-xs"
           )}>
             {title}
           </p>
@@ -77,8 +77,8 @@ export function AnalyticsStatCard({ title, value, subtitle, icon, iconColor, bgC
             )}
           </h2>
           <p className={cn(
-            "truncate font-medium tracking-normal text-muted-foreground",
-            isMicro ? "text-[8px] mt-1" : "text-[10px] mt-1.5"
+            "truncate font-medium text-muted-foreground",
+            isMicro ? "text-xs mt-1" : "text-xs mt-1.5"
           )}>
             {subtitle}
           </p>

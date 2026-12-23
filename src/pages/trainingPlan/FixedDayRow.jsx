@@ -16,7 +16,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
   return (
     <div className="flex flex-col gap-2 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3 transition-colors hover:border-[var(--app-border-strong)]">
       <div className="flex items-center gap-2">
-        <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-normal w-16 shrink-0">
+        <span className="text-xs font-medium text-muted-foreground w-16 shrink-0">
           {day.slice(0, 3)}
         </span>
         <div className="flex-1 flex items-center gap-1.5">
@@ -32,7 +32,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
               }}
               placeholder="Session 1 Title..."
               rows={1}
-              className={`${planTextareaClass} min-h-[2rem] py-1.5 text-[10px]`}
+              className={`${planTextareaClass} min-h-[2rem] py-1.5 text-xs`}
             />
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -56,7 +56,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
                   fw.pm = { ...fw.pm, [day]: '' };
                   updatePlan({ fixedWeek: fw });
                 }}
-                className="h-8 shrink-0 rounded-[var(--app-radius-sm)] bg-[var(--app-surface)] px-2 text-[8px] font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-raised)]"
+                className="h-11 shrink-0 rounded-[var(--app-radius-sm)] bg-[var(--app-surface)] px-2 text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-raised)]"
               >
                 + Add Session 2
               </Button>
@@ -83,7 +83,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
                   }}
                   placeholder="e.g. Glutes / Abs"
                   rows={1}
-                  className={`${planCompactTextareaClass} min-h-[1.5rem] text-[8px]`}
+                  className={`${planCompactTextareaClass} min-h-[1.5rem] text-xs`}
                 />
               </div>
               <button 
@@ -119,7 +119,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
                     }}
                     placeholder="Session 2 Title..."
                     rows={1}
-                    className={`${planTextareaClass} min-h-[2rem] py-1.5 text-[10px]`}
+                    className={`${planTextareaClass} min-h-[2rem] py-1.5 text-xs`}
                   />
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -144,7 +144,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
                       fw.pm = pm;
                       updatePlan({ fixedWeek: fw });
                     }}
-                    className="h-8 shrink-0 rounded-[var(--app-radius-sm)] border border-transparent px-2.5 text-[8px] font-semibold uppercase tracking-normal text-destructive transition-colors hover:border-destructive/20 hover:bg-destructive/10 hover:text-destructive"
+                    className="h-11 shrink-0 rounded-[var(--app-radius-sm)] border border-transparent px-2.5 text-xs font-medium text-destructive transition-colors hover:border-destructive/20 hover:bg-destructive/10 hover:text-destructive"
                   >
                     Remove
                   </Button>
@@ -170,7 +170,7 @@ export function FixedDayRow({ day, plan, updatePlan }) {
                         }}
                         placeholder="e.g. Upper Focus"
                         rows={1}
-                        className={`${planCompactTextareaClass} min-h-[1.5rem] text-[8px]`}
+                        className={`${planCompactTextareaClass} min-h-[1.5rem] text-xs`}
                       />
                     </div>
                     <button 

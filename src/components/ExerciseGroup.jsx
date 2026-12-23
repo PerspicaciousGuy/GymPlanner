@@ -53,14 +53,14 @@ const ExerciseGroup = memo(function ExerciseGroup({ groupIndex, group, onChange,
             <Layers size={12} strokeWidth={3} />
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] font-semibold uppercase leading-tight tracking-normal text-muted-foreground">
+            <span className="text-xs font-medium leading-tight text-muted-foreground">
               Exercise Group {groupIndex + 1}
             </span>
             {!isOpen && (
               <motion.span 
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-[9px] font-semibold uppercase leading-tight tracking-normal text-[var(--app-text-soft)]"
+                className="text-xs font-medium leading-tight text-[var(--app-text-soft)]"
               >
                 {group.rows.length} {group.rows.length === 1 ? 'Exercise' : 'Exercises'} 
                 {exercisesSummary && <span className="ml-1 text-muted-foreground/70">- {exercisesSummary}{hasMore ? '...' : ''}</span>}
@@ -86,7 +86,7 @@ const ExerciseGroup = memo(function ExerciseGroup({ groupIndex, group, onChange,
                         e.stopPropagation();
                         onDeleteGroup();
                       }}
-                      className="rounded-[var(--app-radius-sm)] bg-destructive px-2 py-1 text-[10px] font-semibold uppercase tracking-normal text-background shadow-[var(--app-shadow-sm)] transition-colors hover:bg-destructive/90"
+                      className="rounded-[var(--app-radius-sm)] bg-destructive px-2 py-1 text-xs font-medium text-primary-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-destructive/90"
                     >
                       Confirm Delete
                     </button>
@@ -110,7 +110,7 @@ const ExerciseGroup = memo(function ExerciseGroup({ groupIndex, group, onChange,
                       e.stopPropagation();
                       setIsConfirmingDelete(true);
                     }}
-                    className="flex items-center gap-1.5 rounded-[var(--app-radius-sm)] px-2 py-1 text-[10px] font-semibold text-destructive transition-colors hover:bg-destructive/10"
+                    className="flex items-center gap-1.5 rounded-[var(--app-radius-sm)] px-2 py-1 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10"
                     title="Delete this entire group"
                   >
                     <Trash2 size={12} />
@@ -148,7 +148,7 @@ const ExerciseGroup = memo(function ExerciseGroup({ groupIndex, group, onChange,
                       {COLS.map((col, i) => (
                         <th
                           key={i}
-                          className={`whitespace-nowrap px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-normal text-muted-foreground ${
+                          className={`whitespace-nowrap px-3 py-2 text-left text-xs font-medium   text-muted-foreground ${
                             col === 'Muscle Group'       ? 'min-w-[130px]'
                             : col === 'Sub Muscle'       ? 'min-w-[130px]'
                             : col === 'Exercise'         ? 'min-w-[200px]'
@@ -209,8 +209,8 @@ const ExerciseGroup = memo(function ExerciseGroup({ groupIndex, group, onChange,
                 </AnimatePresence>
                 {group.rows.length === 0 && (
                   <div className="p-8 text-center space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">No exercises in this group</p>
-                    <p className="text-[10px] text-muted-foreground/70">Add an exercise to start logging your progress.</p>
+                    <p className="text-xs font-medium text-muted-foreground">No exercises in this group</p>
+                    <p className="text-xs text-muted-foreground/70">Add an exercise to start logging your progress.</p>
                   </div>
                 )}
               </div>
@@ -219,7 +219,7 @@ const ExerciseGroup = memo(function ExerciseGroup({ groupIndex, group, onChange,
             <div className="border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-1.5">
               <button
                 onClick={handleAddRow}
-                className="flex items-center gap-2 rounded-[var(--app-radius-sm)] px-2 py-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground transition-colors hover:bg-[var(--app-surface)] hover:text-foreground"
+                className="flex items-center gap-2 rounded-[var(--app-radius-sm)] px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--app-surface)] hover:text-foreground"
               >
                 <Plus size={12} strokeWidth={3} />
                 <span>Add Row</span>

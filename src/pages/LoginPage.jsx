@@ -22,7 +22,7 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
     const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(pass);
 
     if (pass.length < minLength) return "Password must be at least 8 characters long.";
-    if (!hasUpper) return "Password must contain at least one uppercase letter.";
+    if (!hasUpper) return "Password must contain at least one  letter.";
     if (!hasLower) return "Password must contain at least one lowercase letter.";
     if (!hasNumber) return "Password must contain at least one number.";
     if (!hasSpecial) return "Password must contain at least one special character.";
@@ -80,7 +80,7 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
           <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)]/85 shadow-[var(--app-shadow-sm)] backdrop-blur-md">
             <span className="text-4xl font-semibold text-foreground">G</span>
           </div>
-          <h1 className="mb-4 text-5xl font-semibold leading-[1.1] tracking-normal text-foreground">
+          <h1 className="mb-4 text-5xl font-semibold leading-[1.1] text-foreground">
             Elevate Your<br />Training Journey.
           </h1>
           <p className="max-w-sm text-lg font-medium text-muted-foreground">
@@ -92,7 +92,7 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
       <div className="relative flex w-full flex-col bg-[var(--app-bg)] lg:w-1/2 lg:border-l lg:border-[var(--app-border)]">
         <button
           onClick={onBack}
-          className="absolute left-8 top-8 z-50 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-normal text-muted-foreground transition-colors hover:text-foreground"
+          className="absolute left-8 top-8 z-50 flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowRight size={14} className="rotate-180" strokeWidth={2} />
           Back
@@ -103,11 +103,11 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
           <div className="w-full space-y-10">
             <div>
               <div className="mb-4 inline-block rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1">
-                <span className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+                <span className="text-xs font-medium text-muted-foreground">
                   Secure Authentication
                 </span>
               </div>
-              <h2 className="mb-3 text-4xl font-semibold tracking-normal text-foreground">
+              <h2 className="mb-3 text-4xl font-semibold text-foreground">
                 {isSignUp ? 'Create ' : 'Welcome '}
                 <span>{isSignUp ? 'Account' : 'Back'}</span>
               </h2>
@@ -135,7 +135,7 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
 
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-[12px] font-semibold uppercase tracking-normal text-muted-foreground">Email Address</Label>
+                  <Label htmlFor="email" className="text-xs font-medium text-muted-foreground">Email Address</Label>
                   <div className="relative">
                     <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
                       <Mail size={18} className="text-muted-foreground" strokeWidth={2} />
@@ -153,7 +153,7 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-[12px] font-semibold uppercase tracking-normal text-muted-foreground">Password</Label>
+                  <Label htmlFor="password" className="text-xs font-medium text-muted-foreground">Password</Label>
                   <div className="relative">
                     <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
                       <Lock size={18} className="text-muted-foreground" strokeWidth={2} />
@@ -183,7 +183,7 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="h-[56px] w-full rounded-[var(--app-radius-md)] border-none bg-foreground text-[16px] font-semibold text-background transition-colors hover:bg-foreground/90"
+                  className="h-[56px] w-full rounded-[var(--app-radius-md)] border-none bg-primary text-[16px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                 >
                   {loading ? (
                     <span className="flex items-center justify-center">
@@ -201,13 +201,13 @@ export default function LoginPage({ authState, onLoginSuccess, onBack }) {
 
               {/* Toggle Sign Up / Sign In */}
               <div className="mt-6 border-t border-[var(--app-border)] pt-6 text-center">
-                <span className="mr-2 text-[14px] font-medium text-muted-foreground">
+                <span className="mr-2 text-sm font-medium text-muted-foreground">
                   {isSignUp ? 'Already have an account?' : "Don't have an account?"}
                 </span>
                 <button
                   type="button"
                   onClick={toggleMode}
-                  className="text-[14px] font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
+                  className="text-sm font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
                 >
                   {isSignUp ? 'Sign In' : 'Create Account'}
                 </button>

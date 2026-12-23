@@ -19,7 +19,7 @@ export function DataConsoleFooter({
   return (
     <>
       <footer className="flex items-center justify-between border-t border-[var(--app-border)] bg-[var(--app-surface-muted)]/60 px-4 py-3">
-        <div className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+        <div className="text-xs font-medium text-muted-foreground">
           {activeTab === 'exerciseDb' ? (
             <>Showing {Math.min(exercisesPerPage, filteredExerciseRows.length)} of {filteredExerciseRows.length} Exercises</>
           ) : activeTab === 'workouts' ? (
@@ -37,7 +37,7 @@ export function DataConsoleFooter({
           >
             <ChevronLeft size={16} />
           </button>
-          <div className="flex items-center gap-1.5 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1 text-[10px] font-semibold text-foreground shadow-[var(--app-shadow-sm)]">
+          <div className="flex items-center gap-1.5 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-1 text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)]">
             {activeTab === 'exerciseDb' ? (
               <>
                 <span>{exercisePage}</span>
@@ -62,7 +62,7 @@ export function DataConsoleFooter({
         {activeTab === 'workouts' && (
           <Button
             onClick={onSaveWorkoutGrid}
-            className="rounded-[var(--app-radius-md)] bg-foreground px-8 font-semibold text-background shadow-[var(--app-shadow-sm)] hover:bg-foreground/90"
+            className="rounded-[var(--app-radius-md)] bg-primary px-8 font-semibold text-primary-foreground shadow-[var(--app-shadow-sm)] hover:bg-primary/90"
           >
             <Save size={16} className="mr-2" />
             Save Workouts
@@ -71,7 +71,7 @@ export function DataConsoleFooter({
         {activeTab === 'exerciseDb' && (
           <Button
             onClick={onSaveExerciseGrid}
-            className="rounded-[var(--app-radius-md)] bg-foreground px-8 font-semibold text-background shadow-[var(--app-shadow-sm)] hover:bg-foreground/90"
+            className="rounded-[var(--app-radius-md)] bg-primary px-8 font-semibold text-primary-foreground shadow-[var(--app-shadow-sm)] hover:bg-primary/90"
           >
             <Save size={16} className="mr-2" />
             Save Changes

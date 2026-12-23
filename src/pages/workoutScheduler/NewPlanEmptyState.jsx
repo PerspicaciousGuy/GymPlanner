@@ -21,7 +21,7 @@ export function NewPlanEmptyState({ onCreatePlan, onUseQuickStart }) {
             </div>
 
             <div className="space-y-3">
-              <h2 className="max-w-lg text-2xl font-semibold leading-tight tracking-normal text-foreground md:text-3xl">
+              <h2 className="max-w-lg text-2xl font-semibold leading-tight text-foreground md:text-3xl">
                 Create your training split.
               </h2>
               <p className="max-w-lg text-sm font-medium leading-6 text-muted-foreground">
@@ -33,7 +33,7 @@ export function NewPlanEmptyState({ onCreatePlan, onUseQuickStart }) {
               <button
                 type="button"
                 onClick={onCreatePlan}
-                className="inline-flex h-11 items-center justify-center rounded-[var(--app-radius-md)] bg-foreground px-5 text-[11px] font-semibold uppercase tracking-normal text-background shadow-[var(--app-shadow-sm)] transition-colors hover:bg-foreground/90"
+                className="inline-flex h-11 items-center justify-center rounded-[var(--app-radius-md)] bg-primary px-5 text-xs font-medium text-primary-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-primary/90"
               >
                 <Plus size={15} className="mr-2" strokeWidth={3} />
                 Build Training Plan
@@ -41,7 +41,7 @@ export function NewPlanEmptyState({ onCreatePlan, onUseQuickStart }) {
               <button
                 type="button"
                 onClick={() => setShowTemplates((value) => !value)}
-                className="inline-flex h-11 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-5 text-[11px] font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
+                className="inline-flex h-11 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-5 text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
               >
                 Use Quick Start
               </button>
@@ -62,10 +62,10 @@ export function NewPlanEmptyState({ onCreatePlan, onUseQuickStart }) {
                 ['3', 'Start logging from the Training Hub'],
               ].map(([step, label]) => (
                 <div key={step} className="flex items-center gap-3 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] p-3 shadow-[var(--app-shadow-sm)]">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground text-xs font-semibold text-background">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary text-xs font-medium text-primary-foreground">
                     {step}
                   </div>
-                  <p className="text-xs font-semibold tracking-normal text-foreground">{label}</p>
+                  <p className="text-xs font-medium text-foreground">{label}</p>
                 </div>
               ))}
             </div>

@@ -176,14 +176,14 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
       <div className="flex items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-surface)] px-4 pb-3 pt-4 shadow-[var(--app-shadow-sm)]">
         <button
           onClick={onBack}
-          className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+          className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
         >
           <ArrowLeft size={22} />
         </button>
-        <h1 className="text-lg font-semibold tracking-normal text-foreground">
+        <h1 className="text-lg font-semibold text-foreground">
           {isManual ? 'Manual Add' : 'Nutrition'}
         </h1>
-        <button className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground">
+        <button className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground">
           <MoreVertical size={20} />
         </button>
       </div>
@@ -200,12 +200,12 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
               onChange={(e) => setName(e.target.value)}
               onBlur={() => setEditingField(null)}
               placeholder="Tap to name"
-              className="mr-4 flex-1 border-b-2 border-[var(--app-border)] bg-transparent pb-1 text-2xl font-semibold tracking-normal text-foreground outline-none focus:border-[var(--app-border-strong)]"
+              className="mr-4 flex-1 border-b-2 border-[var(--app-border)] bg-transparent pb-1 text-2xl font-semibold text-foreground outline-none focus:border-[var(--app-border-strong)]"
             />
           ) : (
             <button
               onClick={() => setEditingField('name')}
-              className="mr-4 flex-1 text-left text-2xl font-semibold tracking-normal text-foreground"
+              className="mr-4 flex-1 text-left text-2xl font-semibold text-foreground"
             >
               {name || 'Tap to name'}
             </button>
@@ -225,7 +225,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
         </div>
 
         {/* Serving Size Measurement */}
-        <p className="mb-3 text-xs font-semibold uppercase tracking-normal text-muted-foreground">
+        <p className="mb-3 text-xs font-medium text-muted-foreground">
           Serving Size Measurement
         </p>
         <div className="flex gap-2 mb-6">
@@ -234,9 +234,9 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
               key={unit}
               onClick={() => setSelectedUnit(unit)}
               className={cn(
-                "rounded-[var(--app-radius-md)] border px-4 py-2 text-xs font-semibold capitalize transition-colors",
+                "rounded-[var(--app-radius-md)] border px-4 py-2 text-xs font-medium capitalize transition-colors",
                 selectedUnit === unit
-                  ? "bg-foreground text-background border-foreground"
+                  ? "bg-primary text-primary-foreground border-foreground"
                   : "border-[var(--app-border)] text-muted-foreground hover:border-[var(--app-border-strong)]"
               )}
             >
@@ -252,7 +252,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
               {isGramMode ? 'Amount (grams)' : 'Serving Amount'}
             </p>
             {isGramMode && activeFood?.servingSize && (
-              <p className="text-[10px] font-medium text-muted-foreground mt-0.5">
+              <p className="text-xs font-medium text-muted-foreground mt-0.5">
                 1 serving = {activeFood.servingGrams}g ({activeFood.servingSize})
               </p>
             )}
@@ -266,7 +266,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
                   setServings(prev => Math.max(0.5, prev - 0.5));
                 }
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
+              className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
             >
               <Minus size={18} strokeWidth={2.5} />
             </button>
@@ -336,7 +336,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
                   setServings(prev => prev + 0.5);
                 }
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
+              className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
             >
               <Plus size={18} strokeWidth={2.5} />
             </button>
@@ -351,7 +351,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
                 <Flame size={20} className="text-muted-foreground" />
               </div>
               <div>
-                <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Calories</p>
+                <p className="mb-0.5 text-xs font-medium text-muted-foreground">Calories</p>
                 {editingField === 'calories' ? (
                   <input
                     autoFocus
@@ -387,7 +387,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
             <Panel key={macro.key} className="flex flex-col items-start gap-1 p-3">
                 <div className="flex items-center gap-1.5">
                   <macro.icon size={12} className={macro.color} />
-                  <span className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{macro.label}</span>
+                  <span className="text-xs font-medium text-muted-foreground">{macro.label}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   {editingField === macro.key ? (
@@ -416,9 +416,9 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
         {/* Ingredients section for manual entry */}
         {isManual && (
           <div className="mb-8">
-            <h3 className="mb-4 flex items-center justify-between text-base font-semibold tracking-normal text-foreground">
+            <h3 className="mb-4 flex items-center justify-between text-base font-semibold text-foreground">
               Ingredients
-              <span className="text-[10px] text-muted-foreground font-normal tracking-normal uppercase">Optional</span>
+              <span className="text-xs text-muted-foreground font-normal">Optional</span>
             </h3>
             <textarea
               placeholder="e.g. 2 eggs, 1 slice cheese, 1 cup spinach..."
@@ -430,7 +430,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
         )}
 
         {/* Other Nutrition Facts */}
-        <h3 className="mb-4 text-base font-semibold tracking-normal text-foreground">
+        <h3 className="mb-4 text-base font-semibold text-foreground">
           Other nutrition facts
         </h3>
         <div className="space-y-0">
@@ -488,7 +488,7 @@ export default function FoodDetailPage({ food, onBack, onSave }) {
         <Button
           onClick={handleSave}
           disabled={isManual && !name.trim()}
-          className="h-14 w-full rounded-[var(--app-radius-md)] bg-foreground text-base font-semibold text-background shadow-[var(--app-shadow-md)] transition-colors hover:bg-foreground/90 disabled:opacity-40"
+          className="h-14 w-full rounded-[var(--app-radius-md)] bg-primary text-base font-semibold text-primary-foreground shadow-[var(--app-shadow-md)] transition-colors hover:bg-primary/90 disabled:opacity-40"
         >
           Save
         </Button>

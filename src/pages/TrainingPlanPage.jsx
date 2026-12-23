@@ -221,7 +221,7 @@ export default function TrainingPlanPage({ onBack, onStartLogging, syncKey, init
       <PageHeader
         title="Training Plan"
         meta={(
-          <span className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             Schedule builder
           </span>
         )}
@@ -253,9 +253,9 @@ export default function TrainingPlanPage({ onBack, onStartLogging, syncKey, init
                 className={cn(
                   planPrimaryButtonClass,
                   saveFlash
-                    ? "bg-foreground text-background"
+                    ? "bg-primary text-primary-foreground"
                     : hasChanges
-                    ? "bg-foreground text-background hover:bg-foreground/90"
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
                     : ""
                 )}
               >
@@ -289,7 +289,7 @@ export default function TrainingPlanPage({ onBack, onStartLogging, syncKey, init
           <Button
             variant="outline"
             onClick={handleCreateNew}
-            className="h-8 rounded-[var(--app-radius-md)] border-dashed border-[var(--app-border)] px-3 text-[8px] font-semibold uppercase tracking-normal text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
+            className="h-11 rounded-[var(--app-radius-md)] border-dashed border-[var(--app-border)] px-3 text-xs font-medium text-foreground transition-colors hover:bg-[var(--app-surface-muted)]"
           >
             <Plus size={10} className="mr-1.5" strokeWidth={3} /> New Plan
           </Button>
@@ -304,8 +304,8 @@ export default function TrainingPlanPage({ onBack, onStartLogging, syncKey, init
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow-sm)]">
               <Plus size={18} className="text-muted-foreground/40" />
             </div>
-            <h3 className="text-xs font-semibold text-foreground uppercase tracking-normal">No Plans Yet</h3>
-            <p className="text-[10px] text-muted-foreground font-medium mt-1">
+            <h3 className="text-xs font-medium text-foreground">No Plans Yet</h3>
+            <p className="text-xs text-muted-foreground font-medium mt-1">
               Create your first training plan to get started.
             </p>
             <div className="mx-auto mt-5 max-w-3xl px-4">

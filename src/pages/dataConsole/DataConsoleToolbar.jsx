@@ -29,7 +29,7 @@ export function DataConsoleToolbar({
           placeholder="Search data..."
           value={searchQuery}
           onChange={(event) => onSetSearchQuery(event.target.value)}
-          className="h-9 rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface-muted)] pl-9 text-[11px] font-medium transition-colors focus-visible:border-[var(--app-border-strong)] focus-visible:ring-0 md:text-xs"
+          className="h-9 rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface-muted)] pl-9 text-xs font-medium transition-colors focus-visible:border-[var(--app-border-strong)] focus-visible:ring-0 md:text-xs"
         />
       </div>
 
@@ -46,7 +46,7 @@ export function DataConsoleToolbar({
                 value={workoutFilterDate}
                 onFocus={(event) => event.target.showPicker?.()}
                 onChange={(event) => onSetWorkoutFilterDate(event.target.value)}
-                className="h-7 w-24 cursor-pointer bg-transparent py-1.5 text-[10px] font-semibold text-foreground focus:outline-none md:w-28 md:text-xs"
+                className="h-7 w-24 cursor-pointer bg-transparent py-1.5 text-xs font-medium text-foreground focus:outline-none md:w-28 md:text-xs"
               />
               {workoutFilterDate && (
                 <button
@@ -100,13 +100,13 @@ export function DataConsoleToolbar({
         {activeTab === 'exerciseDb' && (
           <button
             onClick={onAddExerciseRow}
-            className="flex items-center gap-1.5 rounded-[var(--app-radius-sm)] border border-dashed border-[var(--app-border)] px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+            className="flex items-center gap-1.5 rounded-[var(--app-radius-sm)] border border-dashed border-[var(--app-border)] px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface-muted)] hover:text-foreground"
           >
             <Plus size={14} />
             New Exercise
           </button>
         )}
-        <button className="flex items-center gap-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground">
+        <button className="flex items-center gap-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground">
           <Filter size={14} />
           Filter
         </button>

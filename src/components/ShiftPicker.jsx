@@ -56,7 +56,7 @@ export default function ShiftPicker({ open, onOpenChange, sourceDate, onShift })
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-md)] bg-[var(--app-accent-soft)] text-foreground">
             <Calendar size={24} />
           </div>
-          <DialogTitle className="text-xl font-semibold tracking-normal text-foreground">Shift Workout</DialogTitle>
+          <DialogTitle className="text-xl font-semibold text-foreground">Shift Workout</DialogTitle>
           <DialogDescription className="font-medium text-muted-foreground">
             Where would you like to move this session?
           </DialogDescription>
@@ -67,8 +67,8 @@ export default function ShiftPicker({ open, onOpenChange, sourceDate, onShift })
             <div key={day.dateKey} className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-4">
               <div className="mb-3 flex items-center justify-between px-1">
                 <div className="flex flex-col">
-                  <span className="mb-1 text-[10px] font-semibold uppercase leading-none tracking-normal text-foreground">{day.dayName}</span>
-                  <span className="text-[11px] font-medium leading-none text-muted-foreground">{formatDateDisplay(day.date)}</span>
+                  <span className="mb-1 text-xs font-medium leading-none text-foreground">{day.dayName}</span>
+                  <span className="text-xs font-medium leading-none text-muted-foreground">{formatDateDisplay(day.date)}</span>
                 </div>
               </div>
               
@@ -84,14 +84,14 @@ export default function ShiftPicker({ open, onOpenChange, sourceDate, onShift })
                   onClick={() => onShift(day.date, 'am')}
                 >
                   <div className="mb-1.5 flex w-full items-center gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {day.pm.hasPlanned ? "AM Session" : "Session"}
                     </span>
                     {day.am.isRest && (
-                      <div className="ml-auto w-1.5 h-1.5 rounded-full bg-foreground" />
+                      <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
                     )}
                   </div>
-                  <span className="w-full truncate text-left text-[12px] font-semibold text-foreground">
+                  <span className="w-full truncate text-left text-xs font-medium text-foreground">
                     {day.am.isRest ? "Add to Rest Slot" : (day.am.title || "Untitled")}
                   </span>
                 </Button>
@@ -108,12 +108,12 @@ export default function ShiftPicker({ open, onOpenChange, sourceDate, onShift })
                     onClick={() => onShift(day.date, 'pm')}
                   >
                     <div className="mb-1.5 flex w-full items-center gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">PM Session</span>
+                      <span className="text-xs font-medium text-muted-foreground">PM Session</span>
                       {day.pm.isRest && (
-                        <div className="ml-auto w-1.5 h-1.5 rounded-full bg-foreground" />
+                        <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
                       )}
                     </div>
-                    <span className="w-full truncate text-left text-[12px] font-semibold text-foreground">
+                    <span className="w-full truncate text-left text-xs font-medium text-foreground">
                       {day.pm.isRest ? "Add to Rest Slot" : (day.pm.title || "Untitled")}
                     </span>
                   </Button>
@@ -127,7 +127,7 @@ export default function ShiftPicker({ open, onOpenChange, sourceDate, onShift })
           <Button 
             variant="ghost" 
             onClick={() => onOpenChange(false)}
-            className="w-full rounded-[var(--app-radius-md)] text-xs font-semibold uppercase tracking-normal text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+            className="w-full rounded-[var(--app-radius-md)] text-xs font-medium text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground"
           >
             Cancel
           </Button>

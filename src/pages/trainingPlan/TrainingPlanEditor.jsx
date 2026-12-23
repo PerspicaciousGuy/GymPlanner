@@ -49,21 +49,21 @@ export function TrainingPlanEditor({
                 <Button
                   variant="ghost" size="icon"
                   onClick={handleNameSave}
-                  className={`${planSuccessIconButtonClass} h-7 w-7`}
+                  className={`${planSuccessIconButtonClass} h-11 w-11`}
                 >
                   <Check size={12} strokeWidth={3} />
                 </Button>
                 <Button
                   variant="ghost" size="icon"
                   onClick={() => setEditingName(false)}
-                  className={`${planSoftIconButtonClass} h-7 w-7`}
+                  className={`${planSoftIconButtonClass} h-11 w-11`}
                 >
                   <X size={12} strokeWidth={3} />
                 </Button>
               </div>
             ) : (
               <div className="flex items-center gap-2 flex-1 min-w-0">
-                <h2 className="text-base font-semibold text-foreground tracking-normal truncate">
+                <h2 className="text-base font-semibold text-foreground truncate">
                   {plan.name}
                 </h2>
                 <button
@@ -86,7 +86,7 @@ export function TrainingPlanEditor({
               <ModeCard
                 icon={Calendar}
                 title="Fixed Week"
-                description="Traditional Mon–Sun schedule."
+                description="Traditional Monâ€“Sun schedule."
                 active={plan.mode === 'fixed'}
                 onClick={() => handleSetMode('fixed')}
               />
@@ -139,14 +139,14 @@ export function TrainingPlanEditor({
                   <h3 className={planSectionTitleClass}>
                     <Calendar size={12} /> Cycle Start Date
                   </h3>
-                  <p className="text-[10px] text-muted-foreground font-medium">
+                  <p className="text-xs text-muted-foreground font-medium">
                     When did your Day 1 begin? The cycle loops from this point.
                   </p>
                   <Input
                     type="date"
                     value={plan.startDate}
                     onChange={(e) => updatePlan({ startDate: e.target.value })}
-                    className="h-9 w-40 rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] text-xs font-semibold"
+                    className="h-9 w-40 rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] text-xs font-medium"
                   />
                 </Panel>
 
@@ -156,7 +156,7 @@ export function TrainingPlanEditor({
                     <h3 className={planSectionTitleClass}>
                       <Dumbbell size={12} /> Cycle Sequence
                     </h3>
-                    <Badge variant="outline" className="rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground">
+                    <Badge variant="outline" className="rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] px-2.5 py-1 text-xs font-medium text-muted-foreground">
                       {plan.cycle.length} Day{plan.cycle.length !== 1 ? 's' : ''} Total
                     </Badge>
                   </div>
@@ -166,8 +166,8 @@ export function TrainingPlanEditor({
                       <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow-sm)]">
                         <Plus size={18} className="text-muted-foreground/40" />
                       </div>
-                      <h3 className="text-xs font-semibold text-foreground uppercase tracking-normal">No Days Defined</h3>
-                      <p className="text-[10px] text-muted-foreground font-medium mt-1">
+                      <h3 className="text-xs font-medium text-foreground">No Days Defined</h3>
+                      <p className="text-xs text-muted-foreground font-medium mt-1">
                         Add workout or rest days to build your cycle.
                       </p>
                     </div>
@@ -196,14 +196,14 @@ export function TrainingPlanEditor({
                     <Button
                       variant="outline"
                       onClick={handleAddWorkout}
-                      className="h-10 rounded-[var(--app-radius-md)] border-dashed border-[var(--app-border)] bg-[var(--app-accent-soft)] px-5 text-[9px] font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
+                      className="h-11 rounded-[var(--app-radius-md)] border-dashed border-[var(--app-border)] bg-[var(--app-accent-soft)] px-5 text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
                     >
                       <Plus size={14} className="mr-2" strokeWidth={3} /> Add Workout Day
                     </Button>
                     <Button
                       variant="outline"
                       onClick={handleAddRest}
-                      className="h-10 rounded-[var(--app-radius-md)] border-dashed border-[var(--app-border)] bg-[var(--app-surface-muted)] px-5 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-raised)]"
+                      className="h-11 rounded-[var(--app-radius-md)] border-dashed border-[var(--app-border)] bg-[var(--app-surface-muted)] px-5 text-xs font-medium text-muted-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-raised)]"
                     >
                       <Plus size={14} className="mr-2" strokeWidth={3} /> Add Rest Day
                     </Button>
@@ -211,7 +211,7 @@ export function TrainingPlanEditor({
 
                   {/* Quick Presets */}
                   <div className="flex flex-wrap gap-2 pt-2">
-                    <span className="text-[9px] font-semibold text-muted-foreground/60 uppercase tracking-normal self-center mr-1">
+                    <span className="text-xs font-medium text-muted-foreground/60 self-center mr-1">
                       Quick:
                     </span>
                     {[
@@ -243,7 +243,7 @@ export function TrainingPlanEditor({
                           const newCycle = preset.slots.map(s => createCycleSlot(s.n, s.t));
                           updatePlan({ cycle: newCycle });
                         }}
-                        className="h-8 rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground"
+                        className="h-11 rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 text-xs font-medium text-muted-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface)] hover:text-foreground"
                       >
                         {preset.label}
                       </Button>
@@ -260,7 +260,7 @@ export function TrainingPlanEditor({
                     <div className="h-px flex-1 bg-[var(--app-border)]" />
                     <div className="flex items-center gap-2 rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-2">
                       <Repeat size={12} className="text-muted-foreground" />
-                      <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-normal">
+                      <span className="text-xs font-medium text-muted-foreground">
                         Cycle repeats every {plan.cycle.length} days
                       </span>
                     </div>
@@ -283,7 +283,7 @@ export function TrainingPlanEditor({
                   <h3 className={planSectionTitleClass}>
                     <Calendar size={12} /> Weekly Schedule
                   </h3>
-                  <p className="text-[10px] text-muted-foreground font-medium">
+                  <p className="text-xs text-muted-foreground font-medium">
                     Define titles for each day. These repeat weekly.
                   </p>
 

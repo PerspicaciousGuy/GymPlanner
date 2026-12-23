@@ -139,11 +139,11 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
         title={dayName}
         meta={(
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <CalendarIcon size={14} />
               {formatDateDisplay(date)}
             </span>
-            <div className={cn("flex items-center gap-1.5 rounded-full border border-current/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-normal", statusInfo.color)}>
+            <div className={cn("flex items-center gap-1.5 rounded-full border border-current/10 px-2.5 py-1 text-xs font-medium", statusInfo.color)}>
               {statusInfo.icon}
               {statusInfo.label}
             </div>
@@ -153,7 +153,7 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
           <Button
             variant="outline"
             onClick={onBack}
-            className="h-10 rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-xs font-semibold text-muted-foreground shadow-none hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+            className="h-11 rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-xs font-medium text-muted-foreground shadow-none hover:bg-[var(--app-surface-muted)] hover:text-foreground"
           >
             <ChevronLeft size={16} className="mr-2" />
             Back
@@ -164,7 +164,7 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         <div className="lg:col-span-1 xl:col-span-1 space-y-6">
           <Panel className="overflow-hidden p-5 md:p-6">
-            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Training Focus</h2>
+            <h2 className="mb-4 text-xs font-medium text-muted-foreground">Training Focus</h2>
             <div className="flex justify-center -mx-6">
               <InteractiveMuscleMap
                 muscleStats={getDailyFocus(['am', 'pm'].map(session => ({ date: dateStr, ...dayData[session], session })))}
@@ -197,7 +197,7 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
                 <Zap size={20} className="text-foreground" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-normal">Main Movement</p>
+                <p className="text-xs font-medium text-muted-foreground">Main Movement</p>
                 <p className="truncate text-sm font-semibold text-foreground">{stats.topExerciseName}</p>
               </div>
             </Panel>
@@ -207,13 +207,13 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
         <Panel className="flex flex-col p-4 md:p-6 lg:col-span-2 xl:col-span-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-6">
-              <h2 className="text-[10px] font-semibold text-muted-foreground uppercase tracking-normal">Activity Log</h2>
+              <h2 className="text-xs font-medium text-muted-foreground">Activity Log</h2>
 
               {shouldShowSessionSwitcher && (
                 <div className="flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-1">
                   <button
                     onClick={() => setActiveSession('am')}
-                    className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-normal transition-all ${
+                    className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-xs font-medium   transition-all ${
                       activeSession === 'am' ? 'border border-[var(--app-border)] bg-[var(--app-surface)] text-foreground shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -221,7 +221,7 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
                   </button>
                   <button
                     onClick={() => setActiveSession('pm')}
-                    className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-normal transition-all ${
+                    className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-xs font-medium   transition-all ${
                       activeSession === 'pm' ? 'border border-[var(--app-border)] bg-[var(--app-surface)] text-foreground shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -234,16 +234,16 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
             <div className="flex items-center gap-1 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-1">
               <button
                 onClick={() => setViewMode('activity')}
-                className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-normal transition-all ${
-                  viewMode === 'activity' ? 'bg-foreground text-background shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:text-foreground'
+                className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-xs font-medium   transition-all ${
+                  viewMode === 'activity' ? 'bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <List size={12} /> Summary
               </button>
               <button
                 onClick={() => setViewMode('grid')}
-                className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-normal transition-all ${
-                  viewMode === 'grid' ? 'bg-foreground text-background shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:text-foreground'
+                className={`flex items-center gap-2 rounded-[var(--app-radius-sm)] px-3 py-1.5 text-xs font-medium   transition-all ${
+                  viewMode === 'grid' ? 'bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <LayoutGrid size={12} /> Detailed Grid
@@ -274,59 +274,59 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
 
         <div className="lg:col-span-3 xl:col-span-1 space-y-6">
           <Panel className="flex h-full flex-col overflow-hidden p-5 md:p-6">
-            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Nutrition Summary</h2>
+            <h2 className="mb-4 text-xs font-medium text-muted-foreground">Nutrition Summary</h2>
 
             <div className="mb-6 flex items-center justify-between rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-4">
               <div>
                 <p className="text-2xl font-semibold text-foreground">{foodTotals.calories}</p>
-                <p className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground"><Flame size={12} className="text-foreground"/> Calories</p>
+                <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-muted-foreground"><Flame size={12} className="text-foreground"/> Calories</p>
               </div>
               <div className="flex gap-4 text-left">
                 <div>
                   <p className="text-sm font-semibold text-foreground">{foodTotals.protein}g</p>
-                  <p className="text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Pro</p>
+                  <p className="text-xs font-medium text-muted-foreground">Pro</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{foodTotals.carbs}g</p>
-                  <p className="text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Car</p>
+                  <p className="text-xs font-medium text-muted-foreground">Car</p>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{foodTotals.fats}g</p>
-                  <p className="text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Fat</p>
+                  <p className="text-xs font-medium text-muted-foreground">Fat</p>
                 </div>
               </div>
             </div>
 
-            <h3 className="mb-3 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Logged Food</h3>
+            <h3 className="mb-3 text-xs font-medium text-muted-foreground">Logged Food</h3>
             <div className="flex-1 overflow-y-auto pr-2 space-y-2 max-h-[400px] scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
               {foodLog.length === 0 ? (
                 <div className="text-center py-8">
                   <Utensils size={24} className="mx-auto text-muted-foreground/30 mb-2" />
-                  <p className="text-xs font-semibold text-muted-foreground">No food logged</p>
+                  <p className="text-xs font-medium text-muted-foreground">No food logged</p>
                 </div>
               ) : (
                 foodLog.map((entry) => (
                   <div key={entry.id} className="group flex items-center justify-between rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3">
                     <div className="min-w-0 pr-3">
-                      <p className="truncate text-xs font-semibold text-foreground">{entry.food.name}</p>
+                      <p className="truncate text-xs font-medium text-foreground">{entry.food.name}</p>
                       <div className="flex items-center gap-2 mt-1 w-full flex-wrap">
-                        <span className="flex-shrink-0 rounded-md border border-[var(--app-border)] px-1.5 py-0.5 text-[9px] font-semibold text-muted-foreground">
+                        <span className="flex-shrink-0 rounded-md border border-[var(--app-border)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                           {entry.servings}x {entry.food.servingSize || 'serving'}
                         </span>
                         {entry.food.brand && (
-                          <span className="text-[9px] font-medium text-muted-foreground/80 truncate">
+                          <span className="text-xs font-medium text-muted-foreground/80 truncate">
                             {entry.food.brand}
                           </span>
                         )}
                       </div>
                       {entry.food.ingredients && (
-                        <p className="text-[9px] font-medium text-muted-foreground/60 mt-1 line-clamp-2">
+                        <p className="text-xs font-medium text-muted-foreground/60 mt-1 line-clamp-2">
                           Ing: {entry.food.ingredients}
                         </p>
                       )}
                     </div>
                     <div className="flex-shrink-0 text-right">
-                      <p className="text-xs font-semibold text-foreground">{Math.round((entry.food.calories || 0) * entry.servings)} cal</p>
+                      <p className="text-xs font-medium text-foreground">{Math.round((entry.food.calories || 0) * entry.servings)} cal</p>
                     </div>
                   </div>
                 ))
@@ -340,7 +340,7 @@ export default function DayDetailPage({ date, onBack, syncKey }) {
         <Button
           variant="outline"
           onClick={onBack}
-          className="h-11 rounded-[var(--app-radius-md)] border-[var(--app-border)] px-6 text-xs font-semibold uppercase tracking-normal text-muted-foreground shadow-none hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+          className="h-11 rounded-[var(--app-radius-md)] border-[var(--app-border)] px-6 text-xs font-medium text-muted-foreground shadow-none hover:bg-[var(--app-surface-muted)] hover:text-foreground"
         >
           Back to History
         </Button>
@@ -356,7 +356,7 @@ function StatBox({ icon, label, value }) {
         {icon}
       </div>
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">{label}</p>
+        <p className="text-xs font-medium text-muted-foreground">{label}</p>
         <p className="text-lg font-semibold leading-tight text-foreground">{value}</p>
       </div>
     </Panel>

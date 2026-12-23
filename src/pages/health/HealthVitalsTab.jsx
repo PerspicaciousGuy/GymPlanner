@@ -21,13 +21,13 @@ export function HealthVitalsTab({ dateKey }) {
     <TabsContent value="vitals" className="space-y-6 pt-4 outline-none">
       <div className="grid grid-cols-2 gap-4">
         <Panel className="p-5">
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">Today's Weight</p>
+          <p className="mb-1 text-xs font-medium text-muted-foreground">Today's Weight</p>
           <h3 className="text-2xl font-semibold text-foreground">
             {todaysWeight ? `${todaysWeight} kg` : '--'}
           </h3>
         </Panel>
         <Panel className="p-5">
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">7D Trend</p>
+          <p className="mb-1 text-xs font-medium text-muted-foreground">7D Trend</p>
           <h3 className="text-2xl font-semibold text-foreground">Stable</h3>
         </Panel>
       </div>
@@ -35,8 +35,8 @@ export function HealthVitalsTab({ dateKey }) {
       <Panel className="p-5 md:p-6">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-normal text-foreground">Weight Trend</h3>
-            <p className="mt-1 text-[10px] font-semibold text-muted-foreground">Last 14 days</p>
+            <h3 className="text-sm font-semibold text-foreground">Weight Trend</h3>
+            <p className="mt-1 text-xs font-medium text-muted-foreground">Last 14 days</p>
           </div>
           <Activity className="h-5 w-5 text-muted-foreground" />
         </div>
@@ -67,7 +67,7 @@ export function HealthVitalsTab({ dateKey }) {
                   if (!active || !payload || !payload.length) return null;
 
                   return (
-                    <div className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-[10px] font-semibold text-foreground shadow-[var(--app-shadow-md)]">
+                    <div className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-xs font-medium text-foreground shadow-[var(--app-shadow-md)]">
                       <p>{new Date(payload[0].payload.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
                       <p className="mt-0.5 text-muted-foreground">{payload[0].value} kg</p>
                     </div>
@@ -89,9 +89,9 @@ export function HealthVitalsTab({ dateKey }) {
       </Panel>
 
       <div className="space-y-3">
-        <h3 className="mb-4 px-2 text-sm font-semibold uppercase tracking-normal text-foreground">Weight History</h3>
+        <h3 className="mb-4 px-2 text-sm font-semibold text-foreground">Weight History</h3>
         {recentWeights.length === 0 ? (
-          <p className="py-8 text-center text-xs font-semibold italic text-muted-foreground">No weight data available.</p>
+          <p className="py-8 text-center text-xs font-medium italic text-muted-foreground">No weight data available.</p>
         ) : (
           recentWeights.map((entry) => (
             <div
@@ -103,8 +103,8 @@ export function HealthVitalsTab({ dateKey }) {
                   <Scale size={18} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-foreground">{entry.weight} kg</p>
-                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+                  <p className="text-xs font-medium text-foreground">{entry.weight} kg</p>
+                  <p className="mt-0.5 text-xs font-medium text-muted-foreground">
                     {new Date(entry.date).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}
                   </p>
                 </div>

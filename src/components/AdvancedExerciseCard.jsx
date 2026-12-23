@@ -155,15 +155,15 @@ export default function AdvancedExerciseCard({
         <div className="flex items-center gap-3">
           <div className={cn(
             "rounded-[var(--app-radius-md)] p-1.5 transition-colors",
-            isOpen ? "bg-foreground text-background" : "bg-[var(--app-surface-muted)] text-muted-foreground"
+            isOpen ? "bg-primary text-primary-foreground" : "bg-[var(--app-surface-muted)] text-muted-foreground"
           )}>
             <Dumbbell size={16} strokeWidth={2.5} />
           </div>
           <div className="flex flex-col">
             <span className={cn(
-              "mb-1 text-[10px] font-semibold uppercase leading-none tracking-normal text-foreground"
+              "text-base font-semibold text-foreground"
             )}>
-              Exercise {index + 1}
+              {exercise || `Exercise ${index + 1}`}
             </span>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function AdvancedExerciseCard({
         <div className="flex items-center gap-2">
           <button 
             onClick={(e) => { e.stopPropagation(); onDelete(); }}
-            className="rounded-[var(--app-radius-sm)] p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+            className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-sm)] text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
           >
             <Trash2 size={14} />
           </button>
@@ -192,12 +192,12 @@ export default function AdvancedExerciseCard({
             <div className="space-y-5 bg-[var(--app-surface)] p-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="px-1 text-[10px] font-semibold uppercase tracking-normal text-foreground">Muscle Group</label>
+                  <label className="text-sm font-medium text-muted-foreground">Muscle Group</label>
                   <div className="relative">
                     <select
                       value={muscle}
                       onChange={(e) => update({ muscle: e.target.value, subMuscle: '', exercise: '' })}
-                      className="w-full appearance-none rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors focus:border-[var(--app-border-strong)]"
+                      className="w-full appearance-none rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 min-h-11 py-2 text-sm font-medium text-foreground outline-none transition-colors focus:border-[var(--app-border-strong)]"
                     >
                       <option value="" className="bg-[var(--app-surface)]">- Select -</option>
                       {muscleGroupKeys.map(m => <option key={m} value={m} className="bg-[var(--app-surface)]">{m}</option>)}
@@ -206,13 +206,13 @@ export default function AdvancedExerciseCard({
                   </div>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="px-1 text-[10px] font-semibold uppercase tracking-normal text-foreground">Submuscle</label>
+                  <label className="text-sm font-medium text-muted-foreground">Submuscle</label>
                   <div className="relative">
                     <select
                       value={subMuscle}
                       onChange={(e) => update({ subMuscle: e.target.value, exercise: '' })}
                       disabled={!muscle}
-                      className="w-full appearance-none rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-2 text-xs font-semibold text-foreground outline-none transition-colors disabled:opacity-50 focus:border-[var(--app-border-strong)]"
+                      className="w-full appearance-none rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 min-h-11 py-2 text-sm font-medium text-foreground outline-none transition-colors disabled:opacity-50 focus:border-[var(--app-border-strong)]"
                     >
                       <option value="" className="bg-[var(--app-surface)]">- Select -</option>
                       {subMuscles.map(sm => <option key={sm} value={sm} className="bg-[var(--app-surface)]">{sm}</option>)}
@@ -223,7 +223,7 @@ export default function AdvancedExerciseCard({
               </div>
 
               <div className="space-y-1.5">
-                <label className="px-1 text-[10px] font-semibold uppercase tracking-normal text-foreground">Exercise Name</label>
+                <label className="text-sm font-medium text-muted-foreground">Exercise Name</label>
                 
                 {isAddingNew ? (
                   <div className="flex gap-2">
@@ -236,24 +236,24 @@ export default function AdvancedExerciseCard({
                         if (e.key === 'Enter') handleSaveNewExercise();
                         if (e.key === 'Escape') setIsAddingNew(false);
                       }}
-                      className="flex-1 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-2 text-xs font-semibold text-foreground shadow-[var(--app-shadow-sm)] outline-none transition-colors focus:border-[var(--app-border-strong)]"
+                      className="flex-1 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 min-h-11 py-2 text-sm font-medium text-foreground shadow-[var(--app-shadow-sm)] outline-none transition-colors focus:border-[var(--app-border-strong)]"
                     />
                     <button
                       onClick={handleSaveNewExercise}
-                      className="rounded-[var(--app-radius-md)] bg-foreground px-3 text-[10px] font-semibold uppercase tracking-normal text-background transition-colors hover:bg-foreground/90"
+                      className="rounded-[var(--app-radius-md)] bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                     >
                       Save
                     </button>
                     <button
                       onClick={() => setIsAddingNew(false)}
-                      className="rounded-[var(--app-radius-md)] bg-[var(--app-surface-muted)] px-3 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground transition-colors hover:bg-[var(--app-surface-raised)] hover:text-foreground"
+                      className="rounded-[var(--app-radius-md)] bg-[var(--app-surface-muted)] px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--app-surface-raised)] hover:text-foreground"
                     >
                       <X size={14} />
                     </button>
                   </div>
                 ) : confirmingDelete ? (
                   <div className="flex items-center justify-between rounded-[var(--app-radius-md)] border border-destructive/20 bg-destructive/10 p-2 animate-in slide-in-from-top-1 duration-200">
-                    <span className="truncate pr-4 text-xs font-semibold uppercase text-destructive">Delete "{exercise}"?</span>
+                    <span className="truncate pr-4 text-xs font-medium text-destructive">Delete "{exercise}"?</span>
                     <div className="flex gap-2 shrink-0">
                       <button 
                         onClick={() => {
@@ -262,7 +262,7 @@ export default function AdvancedExerciseCard({
                           update({ exercise: '' });
                           setConfirmingDelete(false);
                         }} 
-                        className="rounded-[var(--app-radius-sm)] bg-destructive p-1.5 text-background shadow-[var(--app-shadow-sm)] transition-colors hover:bg-destructive/90"
+                        className="rounded-[var(--app-radius-sm)] bg-destructive p-1.5 text-primary-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-destructive/90"
                       >
                         <Check size={14} strokeWidth={3} />
                       </button>
@@ -287,7 +287,7 @@ export default function AdvancedExerciseCard({
                           }
                         }}
                         disabled={!subMuscle}
-                        className="w-full appearance-none rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-2 text-xs font-semibold text-foreground shadow-[var(--app-shadow-sm)] outline-none transition-colors disabled:opacity-50 focus:border-[var(--app-border-strong)]"
+                        className="w-full appearance-none rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 min-h-11 py-2 text-sm font-medium text-foreground shadow-[var(--app-shadow-sm)] outline-none transition-colors disabled:opacity-50 focus:border-[var(--app-border-strong)]"
                       >
                         <option value="" className="bg-[var(--app-surface)]">- Select Exercise -</option>
                         {allExercises.map(ex => <option key={ex} value={ex} className="bg-[var(--app-surface)]">{ex}</option>)}
@@ -314,7 +314,7 @@ export default function AdvancedExerciseCard({
                 <div className="flex flex-1 items-center justify-between rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3">
                   <div className="flex items-center gap-2">
                     <Hash size={14} className="text-muted-foreground" />
-                    <span className="text-[11px] font-semibold uppercase tracking-normal text-foreground">Total Sets</span>
+                    <span className="text-xs font-medium text-foreground">Total Sets</span>
                   </div>
                   <div className="w-24">
                     <Stepper 
@@ -340,14 +340,14 @@ export default function AdvancedExerciseCard({
                   )}
                 >
                   <Zap size={13} className={hasDropsets ? "fill-current" : ""} />
-                  <span className="text-[7.5px] font-semibold uppercase leading-none tracking-normal">Drop</span>
+                  <span className="text-xs font-medium leading-none">Drop</span>
                 </button>
               </div>
 
               {exercise && previousEntry && (
                 <div className="mt-2 space-y-2.5 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] p-3 animate-in fade-in slide-in-from-bottom-1 duration-300">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-normal text-foreground">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                       <History size={12} className="opacity-70" />
                       <span className="truncate">
                         Last Done: {formatDateCompact(previousEntry.date)}
@@ -355,7 +355,7 @@ export default function AdvancedExerciseCard({
                       </span>
                     </div>
                     {occurrenceCount > 0 && (
-                      <div className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground">
+                      <div className="rounded-[var(--app-radius-sm)] border border-[var(--app-border)] bg-[var(--app-surface)] px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                         Done {occurrenceCount}x before
                       </div>
                     )}
@@ -363,7 +363,7 @@ export default function AdvancedExerciseCard({
                   <Button
                     onClick={(e) => { e.stopPropagation(); applyPreviousValues(); }}
                     variant="outline"
-                    className="h-8 w-full rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-[9px] font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
+                    className="h-11 w-full rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
                   >
                     Apply Last Values
                   </Button>

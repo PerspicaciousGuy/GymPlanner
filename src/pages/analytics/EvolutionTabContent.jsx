@@ -16,10 +16,10 @@ import { formatDateDisplay } from '../../utils/dateUtils';
 import { CustomExerciseTooltip } from './AnalyticsTooltips';
 
 const focusPanelTitleClass =
-  "flex items-center gap-2 text-sm font-semibold uppercase tracking-normal text-foreground";
+  "flex items-center gap-2 text-sm font-semibold   text-foreground";
 
 const focusPanelMetaClass =
-  "mt-1 text-[10px] font-medium uppercase tracking-normal text-muted-foreground";
+  "mt-1 text-xs font-medium   text-muted-foreground";
 
 const focusEmptyStateClass =
   "flex h-[300px] flex-col items-center justify-center rounded-[var(--app-radius-md)] border border-dashed border-[var(--app-border)] bg-[var(--app-surface-muted)] text-center text-muted-foreground";
@@ -41,13 +41,13 @@ export function EvolutionTabContent({ exerciseFilter, setExerciseFilter, analyti
                 </div>
 
                 <Select value={exerciseFilter} onValueChange={setExerciseFilter}>
-                  <SelectTrigger className="h-9 w-full rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface-muted)] text-xs font-semibold text-foreground md:w-[220px]">
+                  <SelectTrigger className="h-9 w-full rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface-muted)] text-xs font-medium text-foreground md:w-[220px]">
                     <SelectValue placeholder="Select Exercise" />
                   </SelectTrigger>
                   <SelectContent className="rounded-[var(--app-radius-md)] border-border">
-                    <SelectItem value="All" className="text-xs font-semibold">Select Exercise</SelectItem>
+                    <SelectItem value="All" className="text-xs font-medium">Select Exercise</SelectItem>
                     {analyticsData.exerciseList.map(name => (
-                      <SelectItem key={name} value={name} className="text-xs font-semibold">{name}</SelectItem>
+                      <SelectItem key={name} value={name} className="text-xs font-medium">{name}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -58,32 +58,32 @@ export function EvolutionTabContent({ exerciseFilter, setExerciseFilter, analyti
                   <div className="mb-4 rounded-full bg-[var(--app-surface)] p-4">
                     <History size={32} className="opacity-20 translate-x-[1px]" />
                   </div>
-                  <p className="text-xs font-semibold uppercase tracking-normal">Select an exercise</p>
-                  <p className="mt-1 text-[10px] font-medium uppercase tracking-normal text-muted-foreground">to view your progression history</p>
+                  <p className="text-xs font-medium">Select an exercise</p>
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">to view your progression history</p>
                 </div>
               ) : selectedExerciseData.length === 0 ? (
                 <div className={focusEmptyStateClass}>
                   <Activity size={32} className="mb-2 opacity-20" />
-                  <p className="text-[10px] font-semibold uppercase tracking-normal">No history recorded yet</p>
-                  <p className="mt-1 max-w-[280px] text-[10px] font-medium text-muted-foreground">Check back once this exercise appears in a completed session.</p>
+                  <p className="text-xs font-medium">No history recorded yet</p>
+                  <p className="mt-1 max-w-[280px] text-xs font-medium text-muted-foreground">Check back once this exercise appears in a completed session.</p>
                 </div>
               ) : (
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className={focusStatTileClass}>
-                      <p className="mb-1 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Max Weight</p>
+                      <p className="mb-1 text-xs font-medium text-muted-foreground">Max Weight</p>
                       <p className="text-xl font-semibold text-foreground">{Math.max(...selectedExerciseData.map(d => d.weight))}kg</p>
                     </div>
                     <div className={focusStatTileClass}>
-                      <p className="mb-1 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Peak 1RM (Est)</p>
+                      <p className="mb-1 text-xs font-medium text-muted-foreground">Peak 1RM (Est)</p>
                       <p className="text-xl font-semibold text-primary">{Math.max(...selectedExerciseData.map(d => d.est1RM))}kg</p>
                     </div>
                     <div className={focusStatTileClass}>
-                      <p className="mb-1 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Sessions</p>
+                      <p className="mb-1 text-xs font-medium text-muted-foreground">Sessions</p>
                       <p className="text-xl font-semibold text-foreground">{selectedExerciseData.length}</p>
                     </div>
                     <div className={focusStatTileClass}>
-                      <p className="mb-1 text-[9px] font-semibold uppercase tracking-normal text-muted-foreground">Growth</p>
+                      <p className="mb-1 text-xs font-medium text-muted-foreground">Growth</p>
                       <div className="flex items-center gap-1">
                         {selectedExerciseData.length > 1 ? (
                           (() => {

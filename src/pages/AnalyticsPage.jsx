@@ -20,16 +20,16 @@ import { OverviewTabContent } from './analytics/OverviewTabContent';
 import { RecoveryTabContent } from './analytics/RecoveryTabContent';
 
 const analyticsSelectTriggerClass =
-  "h-10 w-[142px] rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-[11px] font-semibold text-foreground shadow-[var(--app-shadow-sm)]";
+  "h-10 w-[142px] rounded-[var(--app-radius-md)] border-[var(--app-border)] bg-[var(--app-surface)] text-xs font-medium text-foreground shadow-[var(--app-shadow-sm)]";
 
 const analyticsPrimaryButtonClass =
-  "flex h-10 items-center gap-2 rounded-[var(--app-radius-md)] bg-foreground px-4 text-[11px] font-semibold text-background shadow-[var(--app-shadow-sm)] hover:bg-foreground/90 disabled:opacity-60";
+  "flex h-10 items-center gap-2 rounded-[var(--app-radius-md)] bg-primary px-4 text-xs font-medium text-primary-foreground shadow-[var(--app-shadow-sm)] hover:bg-primary/90 disabled:opacity-60";
 
 const analyticsTabsListClass =
   "h-auto w-full max-w-[460px] gap-1 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] p-1 shadow-[var(--app-shadow-sm)]";
 
 const analyticsTabTriggerClass =
-  "flex-1 rounded-[var(--app-radius-sm)] px-2 py-2.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground transition-all data-[state=active]:bg-foreground data-[state=active]:text-background";
+  "flex-1 rounded-[var(--app-radius-sm)] px-2 py-2.5 text-xs font-medium   text-muted-foreground transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground";
 
 function AnalyticsTabsList() {
   return (
@@ -38,7 +38,7 @@ function AnalyticsTabsList() {
       <TabsTrigger value="history" className={analyticsTabTriggerClass}>History</TabsTrigger>
       <TabsTrigger value="evolution" className={analyticsTabTriggerClass}>Focus</TabsTrigger>
       <TabsTrigger value="recovery" className={cn(analyticsTabTriggerClass, "flex items-center justify-center gap-1")}>
-        Recovery <span className="h-1 w-1 shrink-0 rounded-full bg-foreground" />
+        Recovery <span className="h-1 w-1 shrink-0 rounded-full bg-primary" />
       </TabsTrigger>
     </TabsList>
   );
@@ -139,7 +139,7 @@ export default function AnalyticsPage({ onDateSelect }) {
       <PageHeader
         title="Insights"
         meta={(
-          <span className="text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             Performance analysis
           </span>
         )}
@@ -150,10 +150,10 @@ export default function AnalyticsPage({ onDateSelect }) {
                 <SelectValue placeholder="Time Range" />
               </SelectTrigger>
               <SelectContent className="rounded-[var(--app-radius-md)] border-[var(--app-border)]">
-                <SelectItem value="30d" className="text-xs font-semibold">Last 30 Days</SelectItem>
-                <SelectItem value="90d" className="text-xs font-semibold">Last 3 Months</SelectItem>
-                <SelectItem value="1y" className="text-xs font-semibold">This Year</SelectItem>
-                <SelectItem value="all" className="text-xs font-semibold">All Time</SelectItem>
+                <SelectItem value="30d" className="text-xs font-medium">Last 30 Days</SelectItem>
+                <SelectItem value="90d" className="text-xs font-medium">Last 3 Months</SelectItem>
+                <SelectItem value="1y" className="text-xs font-medium">This Year</SelectItem>
+                <SelectItem value="all" className="text-xs font-medium">All Time</SelectItem>
               </SelectContent>
             </Select>
 

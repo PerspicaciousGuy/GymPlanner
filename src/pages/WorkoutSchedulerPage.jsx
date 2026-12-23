@@ -249,14 +249,14 @@ export default function WorkoutSchedulerPage({ syncKey = 'local', targetDate = n
                   <CheckCircle2 size={34} strokeWidth={1.75} />
                 </div>
                 <div className="space-y-2">
-                  <h2 className="text-xl font-semibold tracking-normal text-foreground">Focus achieved</h2>
+                  <h2 className="text-xl font-semibold text-foreground">Focus achieved</h2>
                   <p className="mx-auto max-w-sm text-sm font-medium leading-6 text-muted-foreground">
                     All items for this period have been cleared. History updated with your progress.
                   </p>
                 </div>
                 <button 
                   onClick={() => setPlannerRefreshNonce(n => n + 1)}
-                  className="inline-flex h-10 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] px-4 text-xs font-semibold uppercase tracking-normal text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+                  className="inline-flex h-11 items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] px-4 text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
                 >
                   Refresh <RefreshCw size={14} className="ml-2" />
                 </button>

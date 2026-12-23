@@ -36,7 +36,7 @@ export function SavedPlanCard({ plan, isActive, isSelected, onSelect, onSetActiv
     >
       {/* Plan Name */}
       <h4 className={cn(
-        "text-xs font-semibold tracking-normal truncate mt-1 pr-14",
+        "text-xs font-medium truncate mt-1 pr-14",
         isSelected ? "text-foreground" : "text-foreground"
       )}>
         {plan.name}
@@ -45,7 +45,7 @@ export function SavedPlanCard({ plan, isActive, isSelected, onSelect, onSetActiv
       {/* Meta */}
       <div className="flex items-center gap-1.5 mt-1.5">
         <Badge variant="outline" className={cn(
-          "text-[7px] font-semibold uppercase tracking-normal px-1.5 py-0 rounded-md border",
+          "text-xs font-medium px-1.5 py-0 rounded-md border",
           plan.mode === 'dynamic'
             ? "bg-[var(--app-accent-soft)] text-foreground border-[var(--app-border)]"
             : "bg-[var(--app-surface-muted)] text-muted-foreground border-[var(--app-border)]"
@@ -58,10 +58,10 @@ export function SavedPlanCard({ plan, isActive, isSelected, onSelect, onSetActiv
       {/* Slot breakdown for dynamic */}
       {plan.mode === 'dynamic' && plan.cycle.length > 0 && (
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-[9px] font-semibold text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             <span className="text-foreground">{workoutCount}</span> train
           </span>
-          <span className="text-[9px] font-semibold text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             <span className="text-foreground/70">{restCount}</span> rest
           </span>
         </div>
@@ -118,7 +118,7 @@ export function ModeCard({ icon, title, description, active, onClick }) {
       <div className={cn(
         "flex h-9 w-9 items-center justify-center rounded-[var(--app-radius-md)] transition-colors",
         active
-          ? "bg-foreground text-background shadow-[var(--app-shadow-sm)]"
+          ? "bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]"
           : "bg-[var(--app-surface-muted)] text-muted-foreground group-hover:bg-[var(--app-surface-raised)]"
       )}>
         <Icon size={18} strokeWidth={2.5} />
@@ -126,11 +126,11 @@ export function ModeCard({ icon, title, description, active, onClick }) {
 
       <div className="relative z-10">
         <h3 className={cn(
-          "font-semibold text-xs uppercase tracking-normal",
+          "font-semibold text-xs",
           active ? "text-foreground" : "text-foreground"
         )}>{title}</h3>
         <p className={cn(
-          "text-[10px] font-medium mt-0.5 leading-tight",
+          "text-xs font-medium mt-0.5 leading-tight",
           active ? "text-muted-foreground" : "text-muted-foreground"
         )}>{description}</p>
       </div>
@@ -141,8 +141,8 @@ export function ModeCard({ icon, title, description, active, onClick }) {
           animate={{ scale: 1 }}
           className="absolute top-3 right-3"
         >
-          <div className="flex h-5 w-5 items-center justify-center rounded-[var(--app-radius-sm)] bg-foreground">
-            <CheckCircle2 size={12} className="text-background" />
+          <div className="flex h-5 w-5 items-center justify-center rounded-[var(--app-radius-sm)] bg-primary">
+            <CheckCircle2 size={12} className="text-primary-foreground" />
           </div>
         </motion.div>
       )}

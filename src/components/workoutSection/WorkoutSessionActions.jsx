@@ -21,22 +21,22 @@ export default function WorkoutSessionActions({
       {sessionDone ? (
         <div className="flex items-center gap-2 text-foreground">
           <CheckCircle size={14} />
-          <span className="text-[10px] font-semibold uppercase tracking-normal">Session Completed</span>
+          <span className="text-xs font-medium">Session Completed</span>
         </div>
       ) : sessionSkipped ? (
         <div className="flex items-center gap-2 text-muted-foreground">
           <FastForward size={14} />
-          <span className="text-[10px] font-semibold uppercase tracking-normal">Session Skipped</span>
+          <span className="text-xs font-medium">Session Skipped</span>
         </div>
       ) : (
-        <div className="flex items-center gap-2 flex-wrap w-full">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           {isConfirmingFinish ? (
             <Button
               onClick={() => {
                 onComplete();
                 setIsConfirmingFinish(false);
               }}
-              className="h-9 gap-2 rounded-[var(--app-radius-md)] bg-foreground px-4 text-[10px] font-semibold uppercase tracking-normal text-background shadow-[var(--app-shadow-sm)] transition-colors hover:bg-foreground/90 animate-in fade-in zoom-in-95 duration-200"
+              className="col-span-2 h-12 gap-2 rounded-[var(--app-radius-md)] bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-primary/90 animate-in fade-in zoom-in-95 duration-200"
             >
               <CheckCircle2 size={14} /> Confirm Finish
             </Button>
@@ -46,7 +46,7 @@ export default function WorkoutSessionActions({
                 setIsConfirmingFinish(true);
                 setTimeout(() => setIsConfirmingFinish(false), 3000);
               }}
-              className="h-9 gap-2 rounded-[var(--app-radius-md)] bg-foreground px-4 text-[10px] font-semibold uppercase tracking-normal text-background shadow-[var(--app-shadow-sm)] transition-colors hover:bg-foreground/90"
+              className="col-span-2 h-12 gap-2 rounded-[var(--app-radius-md)] bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-primary/90"
             >
               <CheckCircle size={14} /> Finish Session
             </Button>
@@ -58,7 +58,7 @@ export default function WorkoutSessionActions({
               setShowTemplateDialog(true);
             }}
             variant="outline"
-            className="h-9 gap-2 rounded-[var(--app-radius-md)] border-[var(--app-border)] px-4 text-[10px] font-semibold uppercase tracking-normal text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
+            className="h-11 gap-2 rounded-[var(--app-radius-md)] border-[var(--app-border)] px-4 text-sm font-semibold text-foreground shadow-[var(--app-shadow-sm)] transition-colors hover:bg-[var(--app-surface-muted)]"
           >
             <Sparkles size={14} /> Save as Routine
           </Button>
@@ -66,12 +66,12 @@ export default function WorkoutSessionActions({
           <Button
             variant="ghost"
             onClick={onSkip}
-            className="h-9 rounded-[var(--app-radius-md)] px-4 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+            className="h-11 rounded-[var(--app-radius-md)] px-4 text-sm font-semibold text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
           >
             Skip
           </Button>
 
-          <div className="ml-auto flex h-7 items-center gap-2">
+          <div className="col-span-2 flex h-11 items-center justify-end gap-2 sm:ml-auto">
             <AnimatePresence mode="wait">
               {isDirty ? (
                 <motion.div
@@ -82,7 +82,7 @@ export default function WorkoutSessionActions({
                   className="flex items-center gap-2 text-muted-foreground"
                 >
                   <RefreshCw size={10} className="animate-spin" />
-                  <span className="text-[9px] font-semibold uppercase tracking-normal">Saving...</span>
+                  <span className="text-xs font-medium">Saving...</span>
                 </motion.div>
               ) : (
                 <motion.div
@@ -96,7 +96,7 @@ export default function WorkoutSessionActions({
                   )}
                 >
                   <CheckCircle2 size={10} />
-                  <span className="text-[9px] font-semibold uppercase tracking-normal">
+                  <span className="text-xs font-medium">
                     {saveFlash ? "Changes Saved" : "Auto-saved"}
                   </span>
                 </motion.div>
@@ -106,7 +106,7 @@ export default function WorkoutSessionActions({
             <Button
               variant="ghost"
               onClick={onSave}
-              className="h-7 px-2 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+              className="h-11 px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
             >
               Force Save
             </Button>

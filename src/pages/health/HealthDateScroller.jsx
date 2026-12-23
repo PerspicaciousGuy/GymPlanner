@@ -41,7 +41,7 @@ export function HealthDateScroller({ dates, selectedDateKey, onSelectDate }) {
           >
             <span
               className={cn(
-                "mb-1 text-[10px] font-semibold uppercase tracking-normal",
+                "mb-1 text-xs font-medium",
                 isSelected ? "text-foreground" : "text-muted-foreground"
               )}
             >
@@ -51,7 +51,7 @@ export function HealthDateScroller({ dates, selectedDateKey, onSelectDate }) {
               className={cn(
                 "flex h-9 w-9 items-center justify-center rounded-[var(--app-radius-md)] text-sm font-semibold transition-colors duration-200",
                 isSelected
-                  ? "bg-foreground text-background"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-[var(--app-surface-muted)] text-foreground"
               )}
             >

@@ -20,10 +20,10 @@ export function DataConsoleSidebar({ activeTab, onSetActiveTab }) {
             className="group flex flex-col items-center gap-1"
             onClick={() => onSetActiveTab(item.key)}
           >
-            <span className={`rounded-[var(--app-radius-md)] p-3 transition-colors ${isActive ? 'bg-foreground text-background shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground'}`}>
+            <span className={`rounded-[var(--app-radius-md)] p-3 transition-colors ${isActive ? 'bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]' : 'text-muted-foreground hover:bg-[var(--app-surface-muted)] hover:text-foreground'}`}>
               <Icon size={24} />
             </span>
-            <span className={`text-[10px] font-semibold uppercase tracking-normal ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}>
+            <span className={`text-xs font-medium   ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}>
               {item.label}
             </span>
           </button>

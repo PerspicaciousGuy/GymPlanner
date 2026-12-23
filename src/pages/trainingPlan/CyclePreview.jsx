@@ -33,7 +33,7 @@ export function CyclePreview({ plan }) {
         <h3 className={planSectionTitleClass}>
           <Calendar size={12} /> 14-Day Preview
         </h3>
-        <Badge variant="outline" className="rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] px-2 py-0.5 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground">
+        <Badge variant="outline" className="rounded-[var(--app-radius-sm)] border-[var(--app-border)] bg-[var(--app-surface-muted)] px-2 py-0.5 text-xs font-medium text-muted-foreground">
           {plan.cycle.length}-Day Cycle
         </Badge>
       </div>
@@ -48,27 +48,27 @@ export function CyclePreview({ plan }) {
             className={cn(
               "flex flex-col items-center gap-1 rounded-[var(--app-radius-md)] py-2 transition-colors md:py-3",
               day.isToday
-                ? "bg-foreground text-background shadow-[var(--app-shadow-sm)]"
+                ? "bg-primary text-primary-foreground shadow-[var(--app-shadow-sm)]"
                 : day.slot?.type === 'rest'
                 ? "bg-[var(--app-surface-muted)] text-muted-foreground"
                 : "bg-[var(--app-surface)] border border-[var(--app-border)] text-foreground hover:border-[var(--app-border-strong)]"
             )}
           >
             <span className={cn(
-              "text-[8px] font-semibold uppercase tracking-normal",
-              day.isToday ? "text-background/70" : "text-muted-foreground/60"
+              "text-xs font-medium",
+              day.isToday ? "text-primary-foreground/70" : "text-muted-foreground/60"
             )}>
               {day.dayName}
             </span>
             <span className={cn(
               "text-sm font-semibold",
-              day.isToday ? "text-background" : ""
+              day.isToday ? "text-primary-foreground" : ""
             )}>
               {day.dateNum}
             </span>
             <span className={cn(
-              "max-w-full truncate px-1 text-[7px] font-semibold uppercase tracking-normal",
-              day.isToday ? "text-background/70" : day.slot?.type === 'rest' ? "text-muted-foreground/60" : "text-foreground"
+              "max-w-full truncate px-1 text-xs font-medium",
+              day.isToday ? "text-primary-foreground/70" : day.slot?.type === 'rest' ? "text-muted-foreground/60" : "text-foreground"
             )}>
               {day.slot?.type === 'rest' ? 'REST' : (day.slot?.name || '').slice(0, 6)}
             </span>

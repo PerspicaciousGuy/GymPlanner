@@ -72,11 +72,11 @@ export default function LogFoodPage({ onBack, onSelectFood, onSelectMeal, onCrea
       <div className="flex items-center justify-between border-b border-[var(--app-border)] bg-[var(--app-surface)] px-4 pb-3 pt-4 shadow-[var(--app-shadow-sm)]">
         <button
           onClick={onBack}
-          className="flex h-10 w-10 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
+          className="flex h-11 w-11 items-center justify-center rounded-[var(--app-radius-md)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground"
         >
           <ArrowLeft size={22} />
         </button>
-        <h1 className="text-lg font-semibold tracking-normal text-foreground">Log Food</h1>
+        <h1 className="text-lg font-semibold text-foreground">Log Food</h1>
         <div className="w-10" />
       </div>
 
@@ -87,9 +87,9 @@ export default function LogFoodPage({ onBack, onSelectFood, onSelectMeal, onCrea
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={cn(
-              "whitespace-nowrap rounded-[var(--app-radius-md)] px-4 py-2 text-xs font-semibold transition-colors",
+              "whitespace-nowrap rounded-[var(--app-radius-md)] px-4 py-2 text-xs font-medium transition-colors",
               activeTab === tab.id
-                ? "bg-foreground text-background"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-[var(--app-surface-muted)]"
             )}
           >
@@ -127,12 +127,12 @@ export default function LogFoodPage({ onBack, onSelectFood, onSelectMeal, onCrea
             {/* Section Headers */}
             {activeTab === 'all' && !searchQuery.trim() && (
               <div className="flex items-center gap-2 mb-3">
-                <h2 className="text-base font-semibold tracking-normal text-foreground">Suggestions</h2>
+                <h2 className="text-base font-semibold text-foreground">Suggestions</h2>
               </div>
             )}
             {activeTab === 'all' && searchQuery.trim() && (
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-base font-semibold tracking-normal text-foreground">
+                <h2 className="text-base font-semibold text-foreground">
                   Results for "{searchQuery}"
                 </h2>
               </div>

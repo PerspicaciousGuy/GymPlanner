@@ -29,10 +29,10 @@ const historyNavButtonClass =
   "h-8 rounded-[var(--app-radius-sm)] text-muted-foreground transition-colors hover:bg-[var(--app-surface-muted)] hover:text-foreground";
 
 const historyDayHeaderClass =
-  "py-2 text-center text-[11px] font-semibold uppercase tracking-normal text-muted-foreground";
+  "py-2 text-center text-xs font-medium   text-muted-foreground";
 
 const historyLegendItemClass =
-  "flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground";
+  "flex items-center gap-2.5 text-xs font-medium   text-muted-foreground";
 
 const statusStyle = {
   completed: {
@@ -90,7 +90,7 @@ export default function HistoryPage({ onDateSelect }) {
             >
               <ChevronLeft size={16} className="sm:size-[18px]" />
             </Button>
-            <div className="min-w-[120px] flex-1 truncate px-1 py-1.5 text-center text-[11px] font-semibold uppercase tracking-normal text-foreground sm:min-w-[160px] sm:px-4 sm:text-sm">
+            <div className="min-w-[120px] flex-1 truncate px-1 py-1.5 text-center text-xs font-medium text-foreground sm:min-w-[160px] sm:px-4 sm:text-sm">
               {monthLabel}
             </div>
             <Button
@@ -106,7 +106,7 @@ export default function HistoryPage({ onDateSelect }) {
               variant="ghost"
               size="sm"
               onClick={handleToday}
-              className={cn(historyNavButtonClass, "px-2 py-1.5 text-[10px] font-semibold uppercase tracking-normal text-foreground sm:px-4")}
+              className={cn(historyNavButtonClass, "px-2 py-1.5 text-xs font-medium   text-foreground sm:px-4")}
             >
               Today
             </Button>
@@ -186,14 +186,14 @@ function CalendarDay({ date, isCurrentMonth, onClick }) {
         "hover:border-[var(--app-border-strong)] hover:bg-[var(--app-surface-raised)]"
       )}
     >
-      <span className="text-[11px] font-semibold text-foreground sm:mb-1.5 sm:text-[15px]">
+      <span className="text-xs font-medium text-foreground sm:mb-1.5 sm:text-[15px]">
         {date.getDate()}
       </span>
 
       <div className="flex min-h-[14px] flex-col items-center gap-1 sm:gap-1.5">
         <StatusMarker status={status} />
         {primaryMuscle && (
-          <Badge variant="outline" className="hidden max-w-[90%] truncate border-[var(--app-border)] px-1 py-0 text-[8px] font-semibold uppercase tracking-normal text-muted-foreground sm:flex">
+          <Badge variant="outline" className="hidden max-w-[90%] truncate border-[var(--app-border)] px-1 py-0 text-xs font-medium text-muted-foreground sm:flex">
             {primaryMuscle}
           </Badge>
         )}

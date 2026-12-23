@@ -4,7 +4,7 @@ import { Panel } from "@/components/layout/Panel";
 import InteractiveMuscleMap from '../../components/InteractiveMuscleMap/InteractiveMuscleMap';
 
 const recoveryLegendItemClass = "flex flex-col items-center gap-1";
-const recoveryLegendLabelClass = "text-[9px] font-semibold uppercase tracking-normal text-muted-foreground";
+const recoveryLegendLabelClass = "text-xs font-medium   text-muted-foreground";
 const recoveryStatusDotClass = "h-2.5 w-2.5 rounded-full";
 
 function getRecoveryStatusClasses(status) {
@@ -23,7 +23,7 @@ function getRecoveryStatusClasses(status) {
   }
 
   return {
-    dot: "bg-foreground",
+    dot: "bg-primary",
     badge: "bg-[var(--app-accent-soft)] text-foreground",
   };
 }
@@ -36,8 +36,8 @@ export function RecoveryTabContent({ recoveryData }) {
                 <Panel className="lg:col-span-2 p-6 md:p-8">
                   <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <h3 className="text-xl font-semibold tracking-normal text-foreground">Anatomy Recovery</h3>
-                      <p className="mt-1 text-xs font-medium uppercase tracking-normal text-muted-foreground">Real-time fatigue heatmap</p>
+                      <h3 className="text-xl font-semibold text-foreground">Anatomy Recovery</h3>
+                      <p className="mt-1 text-xs font-medium text-muted-foreground">Real-time fatigue heatmap</p>
                     </div>
                     <div className="flex gap-4 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
                       <div className={recoveryLegendItemClass}>
@@ -49,7 +49,7 @@ export function RecoveryTabContent({ recoveryData }) {
                         <span className={recoveryLegendLabelClass}>Healing</span>
                       </div>
                       <div className={recoveryLegendItemClass}>
-                        <div className={`${recoveryStatusDotClass} bg-foreground`} />
+                        <div className={`${recoveryStatusDotClass} bg-primary`} />
                         <span className={recoveryLegendLabelClass}>Ready</span>
                       </div>
                     </div>
@@ -65,8 +65,8 @@ export function RecoveryTabContent({ recoveryData }) {
                       <Activity className="w-5 h-5 text-foreground" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-normal text-foreground">Recovery Science</p>
-                      <p className="mt-1 text-[11px] font-medium leading-relaxed text-muted-foreground">
+                      <p className="text-xs font-medium text-foreground">Recovery Science</p>
+                      <p className="mt-1 text-xs font-medium leading-relaxed text-muted-foreground">
                         Status is calculated based on time-decay since your last logged set. Large muscle groups typically require 48-72 hours
                         for full neurological and tissue recovery.
                       </p>
@@ -76,7 +76,7 @@ export function RecoveryTabContent({ recoveryData }) {
 
                 <div className="space-y-6">
                   <Panel className="p-6 md:p-8 h-full flex flex-col">
-                    <h3 className="mb-6 text-sm font-semibold uppercase tracking-normal text-foreground">Status Feed</h3>
+                    <h3 className="mb-6 text-sm font-semibold text-foreground">Status Feed</h3>
 
                     <div className="space-y-3 overflow-y-auto max-h-[400px] pr-2 custom-scrollbar flex-grow">
                       {Object.entries(recoveryData || {}).length > 0 ? (
@@ -90,11 +90,11 @@ export function RecoveryTabContent({ recoveryData }) {
                               <div className="flex items-center gap-3">
                                 <div className={`${recoveryStatusDotClass} ${statusClasses.dot}`} />
                                 <div>
-                                  <p className="text-[11px] font-semibold uppercase tracking-normal text-foreground">{muscle.replace('-', ' ')}</p>
-                                  <p className="text-[9px] font-medium text-muted-foreground">Trained {data.hoursSince}h ago</p>
+                                  <p className="text-xs font-medium text-foreground">{muscle.replace('-', ' ')}</p>
+                                  <p className="text-xs font-medium text-muted-foreground">Trained {data.hoursSince}h ago</p>
                                 </div>
                               </div>
-                              <div className={`rounded-[var(--app-radius-sm)] px-2 py-1 text-[9px] font-semibold uppercase tracking-normal ${statusClasses.badge}`}>
+                              <div className={`rounded-[var(--app-radius-sm)] px-2 py-1 text-xs font-medium   ${statusClasses.badge}`}>
                                 {data.status}
                               </div>
                             </div>
@@ -103,28 +103,28 @@ export function RecoveryTabContent({ recoveryData }) {
                       ) : (
                         <div className="flex flex-col items-center justify-center py-20 text-center text-muted-foreground">
                           <Activity className="w-10 h-10 mb-4" />
-                          <p className="text-xs font-semibold uppercase tracking-normal">No Recent Activity</p>
+                          <p className="text-xs font-medium">No Recent Activity</p>
                         </div>
                       )}
                     </div>
 
                     <div className="mt-8 pt-8 border-t border-border/50">
-                      <div className="relative overflow-hidden rounded-[var(--app-radius-lg)] bg-foreground p-6 text-background shadow-[var(--app-shadow-sm)]">
+                      <div className="relative overflow-hidden rounded-[var(--app-radius-lg)] bg-primary p-6 text-primary-foreground shadow-[var(--app-shadow-sm)]">
                         <div className="absolute top-0 right-0 p-4 opacity-10">
                           <Zap className="w-12 h-12" />
                         </div>
-                        <h4 className="mb-3 text-xs font-semibold uppercase tracking-normal">Fresh Capacity</h4>
+                        <h4 className="mb-3 text-xs font-medium">Fresh Capacity</h4>
                         <div className="flex flex-wrap gap-2">
                           {Object.entries(recoveryData || {})
                             .filter((entry) => entry[1].status === 'recovered')
                             .slice(0, 3)
                             .map(([m]) => (
-                              <span key={m} className="rounded-[var(--app-radius-sm)] bg-white/15 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-normal">
+                              <span key={m} className="rounded-[var(--app-radius-sm)] bg-white/15 px-2.5 py-1.5 text-xs font-medium">
                                 {m.replace('-', ' ')}
                               </span>
                             ))}
                           {Object.entries(recoveryData || {}).filter((entry) => entry[1].status === 'recovered').length === 0 && (
-                            <span className="text-[10px] font-semibold text-background/70">Processing recovery...</span>
+                            <span className="text-xs font-medium text-primary-foreground/70">Processing recovery...</span>
                           )}
                         </div>
                       </div>
